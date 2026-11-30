@@ -4,83 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto - CuotaClara</title>
-    
-    <!-- Librerías de diseño -->
+    <meta name="description" content="Ponte en contacto con el equipo de CuotaClara para sugerencias de nuevas calculadoras, correcciones o consultas generales.">
+    <link rel="canonical" href="https://cuotaclara.me/contacto.html">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f4f7f6;
-            color: #2d3748;
-        }
-        .hero-bg {
-            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
-            padding: 40px 0;
-            color: white;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .glass-card {
-            background: white;
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            padding: 40px;
-            margin-bottom: 40px;
-            text-align: center;
-        }
-        .back-btn {
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .contact-email {
-            font-size: 1.2rem;
-            color: #2c5364;
-            font-weight: 600;
-            background: #e2e8f0;
-            padding: 15px 25px;
-            border-radius: 12px;
-            display: inline-block;
-            margin-top: 20px;
-        }
-    </style>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-  
+    <link rel="stylesheet" href="assets/css/styles.css">
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
 </head>
 <body>
-
-    <!-- Encabezado -->
-    <div class="hero-bg">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left me-2"></i> Volver</a>
-            <h2 class="m-0 text-white" style="font-size: 1.5rem;"><i class="fas fa-wallet me-2"></i> CuotaClara</h2>
-            <div style="width: 150px;"></div> 
-        </div>
-    </div>
-
-    <!-- Contenido de Contacto -->
-    <div class="container">
-        <div class="glass-card">
-            <h1 style="font-weight: 700;">¿Tienes alguna duda?</h1>
-            <p class="mt-3">Estamos aquí para ayudarte. Si tienes sugerencias, errores que reportar o simplemente quieres saludar, puedes escribirnos directamente a nuestro correo oficial:</p>
-            
-            <div class="contact-email">
-                <i class="fas fa-envelope me-2"></i> misaelbaezulloa875@gmail.com
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Préstamos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hipoteca.html">Hipoteca</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vehiculo.html">Vehículo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="interes-compuesto.html">Interés Compuesto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tarjeta-credito.html">Tarjetas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guias/index.html">Guías</a></li>
+                </ul>
+                <a href="en/index.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>EN</a>
             </div>
-            
-            <p class="mt-4 text-muted">Intentamos responder a todas las consultas en un plazo máximo de 48 horas.</p>
         </div>
-    </div>
+    </nav>
 
-    <footer class="text-center pb-4 text-muted">
-        <p>&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
+    <header class="hero-bg hero-compact">
+        <div class="container">
+            <h1 class="fw-bold">Contacto</h1>
+            <p class="mb-0" style="opacity: 0.9;">¿Sugerencias, dudas o ideas para nuevas calculadoras? Escríbenos.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="content-card no-overlap text-center mt-0">
+                    <h2 class="fw-bold mb-3">¿Cómo podemos ayudarte?</h2>
+                    <p class="text-muted">Si tienes sugerencias para mejorar CuotaClara, deseas proponer una nueva calculadora financiera o reportar algún detalle técnico, escríbenos directamente a nuestro correo:</p>
+
+                    <div class="my-4">
+                        <a href="mailto:misaelbaezulloa875@gmail.com" class="btn btn-calc">
+                            <i class="fa-solid fa-envelope me-2"></i>misaelbaezulloa875@gmail.com
+                        </a>
+                    </div>
+
+                    <p class="small text-muted mb-0">Respondemos habitualmente en un plazo de 24 a 48 horas hábiles. Ten en cuenta que CuotaClara es una herramienta educativa y no otorga préstamos ni asesoría financiera personalizada.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container text-center small">
+            <p class="mb-2">&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
+            <a href="index.html" class="mx-2">Inicio</a> · <a href="guias/index.html" class="mx-2">Guías</a> · <a href="sobre-nosotros.html" class="mx-2">Sobre Nosotros</a> · <a href="contacto.html" class="mx-2">Contacto</a> · <a href="privacidad.html" class="mx-2">Privacidad</a> · <a href="terminos.html" class="mx-2">Términos</a>
+        </div>
     </footer>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

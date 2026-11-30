@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tarjeta de Crédito - CuotaClara</title>
+    <meta name="description" content="Calcula cuántos meses tardarás en saldar tu tarjeta de crédito, cuánto pagas en intereses y cuánto ahorras aumentando tu pago mensual.">
+    <link rel="canonical" href="https://cuotaclara.me/tarjeta-credito.html">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/tarjeta-credito.html">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/credit-card-payoff.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Préstamos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hipoteca.html">Hipoteca</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vehiculo.html">Vehículo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="interes-compuesto.html">Interés Compuesto</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tarjeta-credito.html">Tarjetas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guias/index.html">Guías</a></li>
+                </ul>
+                <a href="en/credit-card-payoff.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-regular fa-credit-card me-1"></i> Plan de Salida de Deudas</span>
+            <h1 class="fw-bold display-6">Calculadora de Pago de Tarjeta de Crédito</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">Descubre el costo real de financiar tu tarjeta y traza un plan rápido para dejarla en cero.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="glass-card">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="saldoTC" class="form-label">Deuda actual en tarjeta:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="saldoTC" class="form-control" value="45000" min="100" step="500">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="tasaTC" class="form-label">Tasa anual (APR %):</label>
+                            <div class="input-group">
+                                <span class="input-group-text">%</span>
+                                <input type="number" id="tasaTC" class="form-control" value="60" min="0" step="1">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="pagoTC" class="form-label">Pago mensual fijo:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="pagoTC" class="form-control" value="4000" min="100" step="200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcularTC()" class="btn-calc w-100"><i class="fa-solid fa-calculator me-2"></i>Calcular Tiempo de Pago</button>
+
+                    <div id="alertaTC" class="alert alert-danger mt-4" style="display: none;"></div>
+
+                    <div id="resTC" class="mt-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="result-box text-center h-100">
+                                    <span class="small text-muted fw-bold text-uppercase d-block">Tiempo para saldar</span>
+                                    <h3 id="mesesTC" class="fw-bold text-gradient m-0 mt-1">0 meses</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="comparison-card text-center h-100">
+                                    <span class="small text-muted fw-bold text-uppercase d-block">Total intereses</span>
+                                    <h3 id="interesesTC" class="fw-bold text-danger m-0 mt-1">$0.00</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="comparison-card text-center h-100">
+                                    <span class="small text-muted fw-bold text-uppercase d-block">Total pagado</span>
+                                    <h3 id="totalTC" class="fw-bold text-dark m-0 mt-1">$0.00</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="tipExtraTC" class="savings-banner mt-3"></div>
+                    </div>
+                </div>
+
+                <article class="content-card article-body no-print">
+                    <h2>Por qué pagar solo el mínimo de tu tarjeta es una trampa financiera</h2>
+                    <p>Las tarjetas de crédito suelen tener las tasas de interés más altas del sistema financiero (en muchos países entre <strong>40% y 60% anual</strong>). Cuando pagas únicamente el pago mínimo, la mayor parte de ese dinero se destina a intereses y apenas una fracción mínima reduce tu deuda real.</p>
+                    <h3>Cómo salir rápido de una tarjeta de crédito</h3>
+                    <ul>
+                        <li><strong>Deja de usarla temporalmente</strong> mientras reduces el saldo para no seguir sumando consumos nuevos.</li>
+                        <li><strong>Fija un pago mensual constante</strong> superior al mínimo y mantenlo igual aunque el mínimo baje cada mes.</li>
+                        <li><strong>Evalúa consolidar tu deuda</strong> con un préstamo personal a tasa más baja solo si te comprometes a no volver a llenar la tarjeta.</li>
+                    </ul>
+                    <p>Conoce las dos mejores estrategias probadas para eliminar múltiples deudas en nuestra guía <a href="guias/como-salir-de-deudas-bola-de-nieve-vs-avalancha.html">Método Bola de Nieve vs. Método Avalancha</a>.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4"><h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6><p class="small mb-0">Calculadoras y guías financieras gratuitas.</p></div>
+                <div class="col-md-4"><h6>Calculadoras</h6><ul class="list-unstyled mb-0"><li><a href="index.html">Préstamos</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="vehiculo.html">Vehículo</a></li><li><a href="interes-compuesto.html">Interés Compuesto</a></li><li><a href="tarjeta-credito.html">Tarjetas</a></li></ul></div>
+                <div class="col-md-4"><h6>Legal</h6><ul class="list-unstyled mb-0"><li><a href="guias/index.html">Guías</a></li><li><a href="sobre-nosotros.html">Sobre Nosotros</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="terminos.html">Términos</a></li></ul></div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <p class="text-center small mb-0">&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script>
+        function simTC(saldoInicial, tasaAnual, pagoMensual) {
+            const i = (tasaAnual / 100) / 12;
+            if (pagoMensual <= saldoInicial * i && i > 0) return null;
+            let saldo = saldoInicial, meses = 0, totalInt = 0;
+            while (saldo > 0.01 && meses < 600) {
+                meses++;
+                const interes = saldo * i;
+                const pago = Math.min(saldo + interes, pagoMensual);
+                saldo = Math.max(0, saldo + interes - pago);
+                totalInt += interes;
+            }
+            return { meses, totalInt, totalPagado: saldoInicial + totalInt };
+        }
+        function calcularTC() {
+            const saldo = parseFloat(document.getElementById('saldoTC').value) || 0;
+            const tasa = parseFloat(document.getElementById('tasaTC').value) || 0;
+            const pago = parseFloat(document.getElementById('pagoTC').value) || 0;
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'es-DO', '$');
+            const alerta = document.getElementById('alertaTC');
+            const resBox = document.getElementById('resTC');
+
+            const r = simTC(saldo, tasa, pago);
+            if (!r) {
+                alerta.style.display = 'block';
+                alerta.innerText = `Tu pago mensual (${fmt(pago)}) no alcanza ni siquiera para cubrir los intereses del primer mes (${fmt(saldo * (tasa/100)/12)}). Aumenta el pago mensual para poder saldar la deuda.`;
+                resBox.style.display = 'none';
+                return;
+            }
+            alerta.style.display = 'none';
+            resBox.style.display = 'block';
+            document.getElementById('mesesTC').innerText = `${r.meses} meses`;
+            document.getElementById('interesesTC').innerText = fmt(r.totalInt);
+            document.getElementById('totalTC').innerText = fmt(r.totalPagado);
+
+            const extra = Math.round(pago * 0.25);
+            const rExtra = simTC(saldo, tasa, pago + extra);
+            if (rExtra) {
+                document.getElementById('tipExtraTC').innerHTML = `<strong><i class="fa-solid fa-bolt text-primary me-1"></i>Tip rápido:</strong> Si aumentas tu pago en solo <strong>${fmt(extra)}/mes</strong> (a ${fmt(pago + extra)}), saldarías en <strong>${rExtra.meses} meses</strong> y te ahorrarías <strong>${fmt(r.totalInt - rExtra.totalInt)}</strong> en intereses.`;
+            }
+        }
+        document.addEventListener('DOMContentLoaded', calcularTC);
+    </script>
+</body>
+</html>

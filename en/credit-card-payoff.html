@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Payoff Calculator - CuotaClara</title>
+    <meta name="description" content="Find out how long it will take to pay off your credit card balance, how much interest you'll pay, and how much you save by increasing your monthly payment.">
+    <link rel="canonical" href="https://cuotaclara.me/en/credit-card-payoff.html">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/credit-card-payoff.html">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/tarjeta-credito.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Loan Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mortgage-calculator.html">Mortgage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="compound-interest.html">Compound Interest</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="credit-card-payoff.html">Credit Card Payoff</a></li>
+                </ul>
+                <a href="../tarjeta-credito.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>ES</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-regular fa-credit-card me-1"></i> Debt-Free Planner</span>
+            <h1 class="fw-bold display-6">Credit Card Payoff Calculator</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">See how fast you can eliminate credit card debt and avoid high APR interest charges.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="glass-card">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label for="ccBal" class="form-label">Card Balance:</label>
+                            <div class="input-group"><span class="input-group-text">$</span><input type="number" id="ccBal" class="form-control" value="5000" min="50" step="100"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="ccApr" class="form-label">Interest Rate (APR %):</label>
+                            <div class="input-group"><span class="input-group-text">%</span><input type="number" id="ccApr" class="form-control" value="22.9" min="0" step="0.5"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="ccPmt" class="form-label">Monthly Payment:</label>
+                            <div class="input-group"><span class="input-group-text">$</span><input type="number" id="ccPmt" class="form-control" value="250" min="10" step="25"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcCC()" class="btn-calc w-100"><i class="fa-solid fa-calculator me-2"></i>Calculate Payoff</button>
+
+                    <div id="ccAlert" class="alert alert-danger mt-4" style="display: none;"></div>
+                    <div id="ccRes" class="mt-4">
+                        <div class="row g-3">
+                            <div class="col-md-4"><div class="result-box text-center h-100"><span class="small text-muted fw-bold text-uppercase d-block">Time to Debt-Free</span><h3 id="ccMonths" class="fw-bold text-gradient m-0 mt-1">0 mo</h3></div></div>
+                            <div class="col-md-4"><div class="comparison-card text-center h-100"><span class="small text-muted fw-bold text-uppercase d-block">Total Interest</span><h3 id="ccInt" class="fw-bold text-danger m-0 mt-1">$0.00</h3></div></div>
+                            <div class="col-md-4"><div class="comparison-card text-center h-100"><span class="small text-muted fw-bold text-uppercase d-block">Total Paid</span><h3 id="ccTot" class="fw-bold text-dark m-0 mt-1">$0.00</h3></div></div>
+                        </div>
+                        <div id="ccTip" class="savings-banner mt-3"></div>
+                    </div>
+                </div>
+
+                <article class="content-card article-body no-print">
+                    <h2>How to Pay Off Credit Cards Faster</h2>
+                    <p>With average credit card APRs exceeding 20%, paying only the minimum can keep you in debt for years. Commit to a fixed monthly payment above the minimum, avoid adding new charges, and consider the <strong>Avalanche method</strong> (highest APR first) to minimize total interest.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container text-center small">
+            <p class="mb-2">&copy; 2026 CuotaClara. All rights reserved.</p>
+            <a href="index.html" class="mx-2">Loan</a> · <a href="mortgage-calculator.html" class="mx-2">Mortgage</a> · <a href="compound-interest.html" class="mx-2">Compound Interest</a> · <a href="credit-card-payoff.html" class="mx-2">Credit Card</a> · <a href="../privacidad.html" class="mx-2">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script>
+        function simCC(bal, apr, pmt) {
+            const i = (apr / 100) / 12;
+            if (i > 0 && pmt <= bal * i) return null;
+            let b = bal, m = 0, totInt = 0;
+            while (b > 0.01 && m < 600) {
+                m++;
+                const intr = b * i;
+                const pay = Math.min(b + intr, pmt);
+                b = Math.max(0, b + intr - pay);
+                totInt += intr;
+            }
+            return { m, totInt, tot: bal + totInt };
+        }
+        function calcCC() {
+            const bal = parseFloat(document.getElementById('ccBal').value) || 0;
+            const apr = parseFloat(document.getElementById('ccApr').value) || 0;
+            const pmt = parseFloat(document.getElementById('ccPmt').value) || 0;
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'en-US', '$');
+            const r = simCC(bal, apr, pmt);
+            if (!r) {
+                document.getElementById('ccAlert').style.display = 'block';
+                document.getElementById('ccAlert').innerText = `Your monthly payment (${fmt(pmt)}) is too low to cover monthly interest (${fmt(bal * (apr/100)/12)}). Increase your payment to pay off the balance.`;
+                document.getElementById('ccRes').style.display = 'none';
+                return;
+            }
+            document.getElementById('ccAlert').style.display = 'none';
+            document.getElementById('ccRes').style.display = 'block';
+            document.getElementById('ccMonths').innerText = `${r.m} months`;
+            document.getElementById('ccInt').innerText = fmt(r.totInt);
+            document.getElementById('ccTot').innerText = fmt(r.tot);
+
+            const bump = Math.max(25, Math.round(pmt * 0.25));
+            const r2 = simCC(bal, apr, pmt + bump);
+            if (r2) {
+                document.getElementById('ccTip').innerHTML = `<strong><i class="fa-solid fa-bolt text-primary me-1"></i>Pro Tip:</strong> Paying just <strong>${fmt(bump)}/mo more</strong> (${fmt(pmt + bump)} total) clears your card in <strong>${r2.m} months</strong> and saves you <strong>${fmt(r.totInt - r2.totInt)}</strong> in interest.`;
+            }
+        }
+        document.addEventListener('DOMContentLoaded', calcCC);
+    </script>
+</body>
+</html>

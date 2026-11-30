@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Mortgage Payment Calculator - CuotaClara</title>
+    <meta name="description" content="Estimate your monthly mortgage payment with down payment, interest rate, property taxes, and home insurance. View your yearly amortization schedule free.">
+    <link rel="canonical" href="https://cuotaclara.me/en/mortgage-calculator.html">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/mortgage-calculator.html">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/hipoteca.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Loan Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="mortgage-calculator.html">Mortgage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="compound-interest.html">Compound Interest</a></li>
+                    <li class="nav-item"><a class="nav-link" href="credit-card-payoff.html">Credit Card Payoff</a></li>
+                </ul>
+                <a href="../hipoteca.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>ES</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-house me-1"></i> Home Buying Tool</span>
+            <h1 class="fw-bold display-6">Free Mortgage Payment Calculator</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">Estimate your full monthly housing payment including principal, interest, taxes, and insurance (PITI).</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4 col-sm-6">
+                            <label for="homePrice" class="form-label">Home Price:</label>
+                            <div class="input-group"><span class="input-group-text">$</span><input type="number" id="homePrice" class="form-control" value="350000" min="10000" step="5000"></div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <label for="downPct" class="form-label">Down Payment (%):</label>
+                            <div class="input-group"><span class="input-group-text">%</span><input type="number" id="downPct" class="form-control" value="20" min="0" max="95"></div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <label for="mRate" class="form-label">Interest Rate (%):</label>
+                            <div class="input-group"><span class="input-group-text">%</span><input type="number" id="mRate" class="form-control" value="6.5" min="0" step="0.1"></div>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <label for="mYears" class="form-label">Loan Term (years):</label>
+                            <div class="input-group"><span class="input-group-text"><i class="fa-regular fa-calendar"></i></span><input type="number" id="mYears" class="form-control" value="30" min="5" max="40"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="taxIns" class="form-label">Monthly Property Tax &amp; Insurance:</label>
+                            <div class="input-group"><span class="input-group-text">$</span><input type="number" id="taxIns" class="form-control" value="420" min="0" step="20"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcMortgage()" class="btn-calc w-100"><i class="fa-solid fa-calculator me-2"></i>Calculate Mortgage</button>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-4">
+                            <div class="result-box h-100 d-flex flex-column justify-content-center">
+                                <span class="text-muted small fw-bold text-uppercase">Estimated Total Monthly Payment</span>
+                                <h2 id="mTotal" class="fw-bold text-gradient m-0">$0.00</h2>
+                                <hr class="my-3" style="border-color: #c6f6d5;">
+                                <div class="d-flex justify-content-between small fw-bold text-muted mb-1"><span>Down Payment:</span><span id="mDown" class="text-dark">$0.00</span></div>
+                                <div class="d-flex justify-content-between small fw-bold text-muted mb-1"><span>Loan Principal:</span><span id="mPrin" class="text-dark">$0.00</span></div>
+                                <div class="d-flex justify-content-between small fw-bold text-muted mb-1"><span>Principal &amp; Interest:</span><span id="mPI" class="text-dark">$0.00</span></div>
+                                <div class="d-flex justify-content-between small fw-bold text-muted"><span>Total Interest Over Term:</span><span id="mInt" class="text-danger">$0.00</span></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="p-3 d-flex align-items-center justify-content-center" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 220px;">
+                                <canvas id="mChart" style="max-height: 205px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="content-card article-body no-print">
+                    <h2>Understanding Your Monthly Mortgage Payment (PITI)</h2>
+                    <p>When budgeting for a home, your monthly housing cost is more than just the mortgage loan. Lenders look at <strong>PITI</strong>: Principal, Interest, Property Taxes, and Homeowners Insurance. Putting at least <strong>20% down</strong> typically helps you avoid Private Mortgage Insurance (PMI) and lowers your lifetime interest cost.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container text-center small">
+            <p class="mb-2">&copy; 2026 CuotaClara. All rights reserved.</p>
+            <a href="index.html" class="mx-2">Loan</a> · <a href="mortgage-calculator.html" class="mx-2">Mortgage</a> · <a href="compound-interest.html" class="mx-2">Compound Interest</a> · <a href="credit-card-payoff.html" class="mx-2">Credit Card</a> · <a href="../privacidad.html" class="mx-2">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script>
+        let mChartObj = null;
+        function calcMortgage() {
+            const price = parseFloat(document.getElementById('homePrice').value) || 0;
+            const downPct = parseFloat(document.getElementById('downPct').value) || 0;
+            const rate = parseFloat(document.getElementById('mRate').value) || 0;
+            const years = parseInt(document.getElementById('mYears').value, 10) || 1;
+            const taxIns = parseFloat(document.getElementById('taxIns').value) || 0;
+
+            const down = price * (downPct / 100);
+            const prin = Math.max(0, price - down);
+            const n = years * 12;
+            const i = (rate / 100) / 12;
+            const pi = (i === 0) ? prin / n : prin * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+            const totInt = Math.max(0, pi * n - prin);
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'en-US', '$');
+
+            document.getElementById('mTotal').innerText = fmt(pi + taxIns);
+            document.getElementById('mDown').innerText = fmt(down);
+            document.getElementById('mPrin').innerText = fmt(prin);
+            document.getElementById('mPI').innerText = fmt(pi);
+            document.getElementById('mInt').innerText = fmt(totInt);
+
+            if (mChartObj) mChartObj.destroy();
+            mChartObj = new Chart(document.getElementById('mChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Loan Principal', 'Total Interest', 'Taxes & Insurance'],
+                    datasets: [{ data: [prin, totInt, taxIns * n], backgroundColor: ['#38b2ac', '#e53e3e', '#4299e1'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', calcMortgage);
+    </script>
+</body>
+</html>

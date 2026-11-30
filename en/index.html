@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CuotaClara - Free Loan & Extra Payment Amortization Calculator</title>
+    <meta name="description" content="Calculate monthly loan payments, total interest, and extra payment savings instantly. Generate and download a complete amortization schedule in CSV or PDF for free.">
+    <link rel="canonical" href="https://cuotaclara.me/en/">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CuotaClara Free Loan & Extra Payment Calculator",
+      "url": "https://cuotaclara.me/en/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Loan Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mortgage-calculator.html">Mortgage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="compound-interest.html">Compound Interest</a></li>
+                    <li class="nav-item"><a class="nav-link" href="credit-card-payoff.html">Credit Card Payoff</a></li>
+                </ul>
+                <a href="../index.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>ES</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-shield-halved me-1"></i> 100% Free · Browser-Side & Private</span>
+            <h1 class="fw-bold display-6">Loan &amp; Extra Payment Calculator</h1>
+            <p class="lead mb-0" style="opacity: 0.9; max-width: 680px; margin: 0 auto;">Calculate monthly payments, explore your full amortization schedule, and see how much interest you save with extra principal payments.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <label for="amount" class="form-label">Loan Amount:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="amount" class="form-control" value="25000" min="100" step="500">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="apr" class="form-label">Interest Rate (APR %):</label>
+                            <div class="input-group">
+                                <span class="input-group-text">%</span>
+                                <input type="number" id="apr" class="form-control" value="7.5" min="0" step="0.1">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="months" class="form-label">Loan Term (months):</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+                                <input type="number" id="months" class="form-control" value="60" min="1" max="480">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="extra" class="form-label">Extra Monthly Payment:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">+</span>
+                                <input type="number" id="extra" class="form-control" value="100" min="0" step="25">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcLoan()" class="btn-calc w-100"><i class="fa-solid fa-calculator me-2"></i>Calculate Loan</button>
+
+                    <div id="savingsBox" class="savings-banner mt-4" style="display: none;">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <span class="badge bg-primary mb-1">Extra Payment Impact</span>
+                                <div id="savingsText" class="fw-bold text-dark"></div>
+                            </div>
+                            <div class="text-end">
+                                <span class="small text-muted d-block">New Payoff Time</span>
+                                <span id="newTerm" class="fw-bold text-success fs-5"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-4">
+                            <div class="result-box h-100 d-flex flex-column justify-content-center">
+                                <span class="text-muted small fw-bold text-uppercase">Estimated Monthly Payment</span>
+                                <h2 id="monthlyPmt" class="fw-bold text-gradient m-0">$0.00</h2>
+                                <hr class="my-3" style="border-color: #c6f6d5;">
+                                <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                    <span>Total Interest Paid:</span><span id="totInt" class="text-danger">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between small fw-bold text-muted">
+                                    <span>Total Cost of Loan:</span><span id="totCost" class="text-dark">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="p-3 d-flex align-items-center justify-content-center" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 220px;">
+                                <canvas id="loanChart" style="max-height: 205px;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 no-print">
+                        <h4 class="m-0 fw-bold">Amortization Schedule</h4>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-action" onclick="CuotaClara.exportTableToCSV('en-loan-table', 'cuotaclara-loan-schedule.csv')"><i class="fa-solid fa-file-csv me-1"></i>Download CSV</button>
+                            <button type="button" class="btn btn-action" onclick="CuotaClara.printPDF()"><i class="fa-solid fa-file-pdf me-1"></i>Save PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive" style="max-height: 420px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
+                        <table id="en-loan-table" class="table table-hover text-center m-0">
+                            <thead style="position: sticky; top: 0; z-index: 1;">
+                                <tr><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Extra</th><th>Remaining Balance</th></tr>
+                            </thead>
+                            <tbody id="loanBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <article class="content-card article-body no-print">
+                    <h2>How Loan Amortization and Extra Payments Work</h2>
+                    <p>Standard personal, auto, and fixed-rate loans use an <strong>amortization schedule</strong> where your monthly payment stays the same, while the split between interest and principal shifts every month. Early in the loan, more of your payment goes toward interest because your remaining balance is still high.</p>
+                    <h3>Why even a small extra monthly payment makes a big difference</h3>
+                    <p>Every extra dollar applied directly to your <strong>loan principal</strong> lowers the balance used to calculate next month's interest. Over a 5-year or 15-year loan, adding just $50 to $200 per month can shave months or years off your payoff date and save thousands in interest.</p>
+                    <h3>Explore our other free financial tools</h3>
+                    <ul>
+                        <li><a href="mortgage-calculator.html">Mortgage Payment Calculator</a> — include down payment, property taxes, and insurance.</li>
+                        <li><a href="compound-interest.html">Compound Interest Calculator</a> — project how your savings and investments grow over time.</li>
+                        <li><a href="credit-card-payoff.html">Credit Card Payoff Calculator</a> — build a fast payoff plan for high-APR balances.</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4"><h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6><p class="small mb-0">Free, private financial calculators for smarter borrowing and saving.</p></div>
+                <div class="col-md-4"><h6>Calculators</h6><ul class="list-unstyled mb-0"><li><a href="index.html">Loan Calculator</a></li><li><a href="mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="compound-interest.html">Compound Interest</a></li><li><a href="credit-card-payoff.html">Credit Card Payoff</a></li></ul></div>
+                <div class="col-md-4"><h6>Company &amp; Legal</h6><ul class="list-unstyled mb-0"><li><a href="../sobre-nosotros.html">About Us (ES)</a></li><li><a href="../contacto.html">Contact</a></li><li><a href="../privacidad.html">Privacy Policy</a></li><li><a href="../terminos.html">Terms of Use</a></li></ul></div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <p class="text-center small mb-0">&copy; 2026 CuotaClara. All rights reserved. For educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script>
+        let enLoanChart = null;
+        function runAmort(P, apr, n, extra) {
+            const i = (apr / 100) / 12;
+            const pmt = (i === 0) ? P / n : P * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+            let bal = P, totInt = 0, m = 0;
+            const rows = [];
+            while (bal > 0.005 && m < n * 2) {
+                m++;
+                const intr = bal * i;
+                let prin = pmt - intr;
+                let ex = extra;
+                if (prin >= bal) { prin = bal; ex = 0; }
+                else if (prin + ex > bal) { ex = bal - prin; }
+                const actualPmt = intr + prin;
+                bal = Math.max(0, bal - prin - ex);
+                totInt += intr;
+                rows.push({ m, pmt: actualPmt, intr, prin, ex, bal });
+                if (extra === 0 && m >= n) break;
+            }
+            return { pmt, totInt, totCost: P + totInt, months: rows.length, rows };
+        }
+        function calcLoan() {
+            const P = parseFloat(document.getElementById('amount').value) || 0;
+            const apr = parseFloat(document.getElementById('apr').value) || 0;
+            const n = parseInt(document.getElementById('months').value, 10) || 1;
+            const extra = Math.max(0, parseFloat(document.getElementById('extra').value) || 0);
+            if (P <= 0 || n <= 0) return;
+
+            const base = runAmort(P, apr, n, 0);
+            const res = runAmort(P, apr, n, extra);
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'en-US', '$');
+
+            document.getElementById('monthlyPmt').innerText = fmt(res.pmt);
+            document.getElementById('totInt').innerText = fmt(res.totInt);
+            document.getElementById('totCost').innerText = fmt(res.totCost);
+
+            const box = document.getElementById('savingsBox');
+            if (extra > 0) {
+                const savedInt = Math.max(0, base.totInt - res.totInt);
+                const savedMonths = Math.max(0, n - res.months);
+                document.getElementById('savingsText').innerText = `You save ${fmt(savedInt)} in interest and pay off your loan ${savedMonths} months earlier.`;
+                document.getElementById('newTerm').innerText = `${res.months} months`;
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+
+            if (enLoanChart) enLoanChart.destroy();
+            enLoanChart = new Chart(document.getElementById('loanChart').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Principal', 'Total Interest'],
+                    datasets: [{ data: [P, res.totInt], backgroundColor: ['#38b2ac', '#e53e3e'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            document.getElementById('loanBody').innerHTML = res.rows.map(r => `
+                <tr>
+                    <td class="fw-bold text-muted">${r.m}</td>
+                    <td class="fw-bold">${fmt(r.pmt)}</td>
+                    <td class="text-danger">-${fmt(r.intr)}</td>
+                    <td class="text-success">+${fmt(r.prin)}</td>
+                    <td class="text-primary">${r.ex > 0 ? '+' + fmt(r.ex) : '—'}</td>
+                    <td class="fw-bold">${fmt(r.bal)}</td>
+                </tr>
+            `).join('');
+        }
+        document.addEventListener('DOMContentLoaded', calcLoan);
+    </script>
+</body>
+</html>

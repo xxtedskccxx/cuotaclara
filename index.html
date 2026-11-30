@@ -3,273 +3,476 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CuotaClara - Calculadora de Préstamos Inteligente</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
-    <style>
-        body { 
-            font-family: 'Poppins', sans-serif; 
-            background-color: #f4f7f6; 
-            color: #2d3748; 
-        }
-        
-        .hero-bg { 
-            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); 
-            padding: 60px 0 120px 0; 
-            color: white; 
-            text-align: center;
-        }
+    <title>CuotaClara - Calculadora de Préstamos, Amortización y Abonos a Capital</title>
+    <meta name="description" content="Calcula gratis la cuota de tu préstamo bancario o de cooperativa, genera tu tabla de amortización en PDF/Excel, simula abonos extra a capital y compara intereses sin sorpresas.">
+    <link rel="canonical" href="https://cuotaclara.me/">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/">
+    <link rel="alternate" hreflang="x-default" href="https://cuotaclara.me/">
 
-        .glass-card { 
-            background: white; 
-            border-radius: 24px; 
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
-            margin-top: -80px; 
-            border: none; 
-            z-index: 10; 
-            position: relative; 
-            padding: 40px;
-        }
-
-        .form-label { font-weight: 600; color: #4a5568; }
-        .input-group-text { background-color: #f8fafc; border: 2px solid #e2e8f0; border-right: none; color: #4fd1c5; }
-        .form-control { border: 2px solid #e2e8f0; border-left: none; box-shadow: none !important; padding: 12px; font-weight: 600; color: #2d3748; }
-        .form-control:focus { border-color: #e2e8f0; background-color: #f8fafc; }
-
-        /* Estilos para los nuevos botones de selección */
-        .btn-outline-custom {
-            color: #38b2ac;
-            border-color: #38b2ac;
-            font-weight: 600;
-            padding: 10px;
-        }
-        .btn-outline-custom:hover {
-            background-color: rgba(56, 178, 172, 0.1);
-            color: #319795;
-        }
-        .btn-check:checked + .btn-outline-custom {
-            background-color: #38b2ac;
-            color: white;
-            border-color: #38b2ac;
-            box-shadow: 0 4px 10px rgba(56, 178, 172, 0.3);
-        }
-
-        .btn-calc { 
-            background: linear-gradient(135deg, #38b2ac 0%, #319795 100%); 
-            border: none; color: white; padding: 16px; border-radius: 12px; 
-            font-weight: 700; font-size: 1.2rem; transition: all 0.3s ease; 
-            box-shadow: 0 10px 20px rgba(49, 151, 149, 0.3); 
-        }
-        .btn-calc:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(49, 151, 149, 0.4); color: white; }
-
-        .result-box { 
-            background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%); 
-            border: 2px solid #c6f6d5; border-radius: 16px; padding: 25px;
-            animation: fadeIn 0.8s ease-in-out;
-        }
-        .text-gradient { 
-            background: linear-gradient(135deg, #2c7a7b, #319795); 
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
-            font-size: 2.5rem;
-        }
-
-        .table thead th { background-color: #edf2f7; color: #4a5568; border-bottom: none; padding: 15px; }
-        .table td { vertical-align: middle; padding: 15px; border-bottom: 1px solid #edf2f7; }
-        
-        .seo-section { background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); padding: 40px; margin-top: 40px; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .fade-in-section { animation: fadeIn 0.8s ease-in-out; }
-    </style>
-    
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
-    <meta property="og:title" content="Calculadora de Préstamos CuotaClara | Planifica tus finanzas en RD">
-    <meta property="og:description" content="Simula tus préstamos bancarios, vehículos o personales de forma rápida, visual y sin sorpresas. ¡Entérate cuánto pagarás realmente!">
+    <meta property="og:title" content="CuotaClara | Calculadora de Préstamos Inteligente y Tabla de Amortización">
+    <meta property="og:description" content="Simula préstamos bancarios o de cooperativa, pagos mensuales o quincenales y abonos extra a capital. Descarga tu tabla en CSV o PDF gratis.">
     <meta property="og:url" content="https://cuotaclara.me/">
     <meta property="og:type" content="website">
-    
-    <!-- ETIQUETA CANÓNICA PARA GOOGLE SEARCH CONSOLE -->
-    <link rel="canonical" href="https://cuotaclara.me/" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "CuotaClara - Calculadora de Préstamos",
+      "url": "https://cuotaclara.me/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "es",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Calculadora gratuita de préstamos bancarios y cooperativas con tabla de amortización, comparador y simulador de abonos extra a capital."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia entre un préstamo bancario y uno de cooperativa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los bancos comerciales suelen utilizar la amortización francesa (interés sobre saldo insoluto), donde los intereses bajan cada mes conforme reduces el capital. Muchas cooperativas aplican interés plano sobre el monto original durante todo el plazo, lo que suele resultar en un costo total más alto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto puedo ahorrar haciendo abonos extra a capital?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En préstamos con amortización francesa, aportar un monto extra directo al capital reduce el saldo base sobre el que se calculan los intereses futuros, acortando el plazo y ahorrando miles en intereses."
+          }
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 
-    <div class="hero-bg">
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
         <div class="container">
-            <h1 class="fw-bold"><i class="fa-solid fa-wallet me-2"></i> CuotaClara</h1>
-            <p class="lead" style="opacity: 0.9;">Planifica tus finanzas de forma visual y sin sorpresas.</p>
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav" aria-controls="ccNav" aria-expanded="false" aria-label="Menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Préstamos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hipoteca.html">Hipoteca</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vehiculo.html">Vehículo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="interes-compuesto.html">Interés Compuesto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tarjeta-credito.html">Tarjetas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guias/index.html">Guías</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2">
+                    <a href="en/index.html" class="lang-pill" title="Switch to English"><i class="fa-solid fa-globe me-1"></i>EN</a>
+                </div>
+            </div>
         </div>
-    </div>
+    </nav>
 
-    <div class="container mb-5">
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-shield-halved me-1"></i> 100% Gratis · Cálculo Local y Privado</span>
+            <h1 class="fw-bold display-6">Calculadora de Préstamos y Amortización</h1>
+            <p class="lead mb-0" style="opacity: 0.9; max-width: 680px; margin: 0 auto;">Compara bancos vs. cooperativas, simula abonos extra a capital y descarga tu tabla de pagos al instante.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
         <div class="row justify-content-center">
-            <div class="col-lg-9">
+            <div class="col-lg-10">
                 <div class="glass-card">
-                    <h3 class="text-center mb-4 fw-bold" style="color: #2d3748;">Simulador de Préstamos</h3>
-                    
-                    <div class="row g-4 mb-4">
-                        <div class="col-md-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-3 col-sm-6">
                             <label for="monto" class="form-label">Monto a solicitar:</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa-solid fa-dollar-sign"></i></span>
-                                <input type="number" id="monto" class="form-control" value="500000">
+                                <input type="number" id="monto" class="form-control" value="500000" min="1" step="1000">
                             </div>
                         </div>
-
-                        <div class="col-md-4">
-                            <label for="interes" class="form-label">Tasa Anual:</label>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="interes" class="form-label">Tasa Anual (%):</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa-solid fa-percent"></i></span>
-                                <input type="number" id="interes" class="form-control" value="14" step="0.1">
+                                <input type="number" id="interes" class="form-control" value="14" min="0" step="0.1">
                             </div>
                         </div>
-
-                        <div class="col-md-4">
-                            <label for="meses" class="form-label">Plazo:</label>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="meses" class="form-label">Plazo (meses):</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fa-regular fa-calendar-days"></i></span>
-                                <input type="number" id="meses" class="form-control" value="60">
-                                <span class="input-group-text" style="border-left: none; border-right: 2px solid #e2e8f0;">meses</span>
+                                <input type="number" id="meses" class="form-control" value="60" min="1" max="480">
+                                <span class="input-group-text suffix">meses</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="abonoExtra" class="form-label">Abono extra/período <span class="text-muted fw-normal">(opc.)</span>:</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-solid fa-plus"></i></span>
+                                <input type="number" id="abonoExtra" class="form-control" value="0" min="0" step="500">
                             </div>
                         </div>
                     </div>
 
-                    <div class="row g-4 mb-4">
+                    <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label class="form-label">Tipo de Institución:</label>
                             <div class="d-flex gap-2">
                                 <input type="radio" class="btn-check" name="tipoInstitucion" id="banco" value="banco" checked>
-                                <label class="btn btn-outline-custom w-100" for="banco"><i class="fa-solid fa-building-columns"></i> Banco</label>
+                                <label class="btn btn-outline-custom w-100" for="banco"><i class="fa-solid fa-building-columns me-1"></i> Banco (Saldo Insoluto)</label>
 
                                 <input type="radio" class="btn-check" name="tipoInstitucion" id="cooperativa" value="cooperativa">
-                                <label class="btn btn-outline-custom w-100" for="cooperativa"><i class="fa-solid fa-users"></i> Cooperativa</label>
+                                <label class="btn btn-outline-custom w-100" for="cooperativa"><i class="fa-solid fa-users me-1"></i> Cooperativa (Interés Plano)</label>
                             </div>
                         </div>
-
                         <div class="col-md-6">
                             <label class="form-label">Frecuencia de Pago:</label>
                             <div class="d-flex gap-2">
                                 <input type="radio" class="btn-check" name="frecuencia" id="mensual" value="mensual" checked>
-                                <label class="btn btn-outline-custom w-100" for="mensual"><i class="fa-regular fa-calendar"></i> Mensual</label>
+                                <label class="btn btn-outline-custom w-100" for="mensual"><i class="fa-regular fa-calendar me-1"></i> Mensual</label>
 
                                 <input type="radio" class="btn-check" name="frecuencia" id="quincenal" value="quincenal">
-                                <label class="btn btn-outline-custom w-100" for="quincenal"><i class="fa-solid fa-calendar-day"></i> Quincenal</label>
+                                <label class="btn btn-outline-custom w-100" for="quincenal"><i class="fa-solid fa-calendar-day me-1"></i> Quincenal</label>
                             </div>
                         </div>
                     </div>
 
                     <button onclick="calcularCuota()" class="btn-calc w-100">
-                        <i class="fa-solid fa-calculator me-2"></i> Calcular Cuota
+                        <i class="fa-solid fa-calculator me-2"></i> Calcular Cuota y Amortización
                     </button>
 
                     <div id="zona-resultados" style="display: none;" class="fade-in-section">
-                        <div class="row mt-5">
+                        <div id="alerta-ahorro" class="savings-banner mt-4" style="display: none;">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                <div>
+                                    <span class="badge bg-primary mb-1">Impacto del Abono Extra a Capital</span>
+                                    <div class="fw-bold text-dark" id="texto-ahorro"></div>
+                                </div>
+                                <div class="text-end">
+                                    <span class="small text-muted d-block">Nuevo plazo real</span>
+                                    <span class="fw-bold text-success fs-5" id="nuevo-plazo"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
                             <div class="col-md-6 mb-4">
                                 <div class="result-box h-100 d-flex flex-column justify-content-center">
-                                    <span id="texto-pago" class="text-muted d-block mb-2 fw-bold text-uppercase" style="letter-spacing: 1px;">Tu pago estimado</span>
+                                    <span id="texto-pago" class="text-muted d-block mb-1 fw-bold text-uppercase small" style="letter-spacing: 0.8px;">Tu pago mensual estimado</span>
                                     <h2 id="cuota-mensual" class="fw-bold m-0 text-gradient">$0.00</h2>
                                     <hr class="my-3" style="border-color: #c6f6d5;">
+                                    <div class="d-flex justify-content-between text-muted small fw-bold mb-1">
+                                        <span>Total de intereses:</span>
+                                        <span id="total-intereses" class="text-danger">$0.00</span>
+                                    </div>
                                     <div class="d-flex justify-content-between text-muted small fw-bold">
                                         <span>Total a pagar al final:</span>
                                         <span id="pago-total" style="color: #2d3748;">$0.00</span>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-6 mb-4">
-                                <div class="p-3" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%;">
-                                    <canvas id="graficoResultados" style="max-height: 200px;"></canvas>
+                                <div class="p-3 d-flex align-items-center justify-content-center" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 220px;">
+                                    <canvas id="graficoResultados" style="max-height: 205px;"></canvas>
                                 </div>
                             </div>
                         </div>
 
-                        <div id="tabla-container" class="mt-4">
-                            <h4 class="mb-4 text-center fw-bold" style="color: #2d3748;"><i class="fa-solid fa-chart-line me-2 text-success"></i> Desglose de Pagos</h4>
-                            <div class="table-responsive" style="max-height: 450px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
-                                <table class="table table-hover text-center m-0">
-                                    <thead style="position: sticky; top: 0; z-index: 1;">
-                                        <tr>
-                                            <th id="th-periodo">Período</th>
-                                            <th>Cuota</th>
-                                            <th>Interés</th>
-                                            <th>Capital</th>
-                                            <th>Saldo Restante</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="tabla-body">
-                                    </tbody>
-                                </table>
+                        <!-- Comparador automático Banco vs Cooperativa -->
+                        <div class="comparison-card mb-4">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <h5 class="fw-bold m-0"><i class="fa-solid fa-scale-balanced me-2 text-info"></i>Comparativa rápida: Banco vs. Cooperativa</h5>
+                                <span class="badge bg-secondary">Con la misma tasa y plazo</span>
+                            </div>
+                            <div class="row g-3 text-center mt-1">
+                                <div class="col-md-4">
+                                    <div class="p-2 bg-white rounded-3 border">
+                                        <small class="text-muted d-block">Total en Banco (Saldo Insoluto)</small>
+                                        <strong id="comp-banco" class="fs-5 text-dark">$0.00</strong>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-2 bg-white rounded-3 border">
+                                        <small class="text-muted d-block">Total en Cooperativa (Plano)</small>
+                                        <strong id="comp-coop" class="fs-5 text-dark">$0.00</strong>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-2 bg-white rounded-3 border">
+                                        <small class="text-muted d-block">Diferencia en intereses</small>
+                                        <strong id="comp-diff" class="fs-5 text-danger">$0.00</strong>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div> 
+
+                        <!-- Acciones -->
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3 no-print">
+                            <h4 class="m-0 fw-bold" style="color: #2d3748;"><i class="fa-solid fa-table-list me-2 text-success"></i>Tabla de Amortización</h4>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-action" onclick="CuotaClara.exportTableToCSV('tabla-amortizacion', 'cuotaclara-prestamo.csv')">
+                                    <i class="fa-solid fa-file-csv me-1"></i> Descargar Excel/CSV
+                                </button>
+                                <button type="button" class="btn btn-action" onclick="CuotaClara.printPDF()">
+                                    <i class="fa-solid fa-file-pdf me-1"></i> Guardar PDF
+                                </button>
+                                <button type="button" class="btn btn-action btn-whatsapp" onclick="compartirResultado()">
+                                    <i class="fa-brands fa-whatsapp me-1"></i> Compartir
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" style="max-height: 440px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
+                            <table id="tabla-amortizacion" class="table table-hover text-center m-0">
+                                <thead style="position: sticky; top: 0; z-index: 1;">
+                                    <tr>
+                                        <th id="th-periodo">Mes</th>
+                                        <th>Cuota</th>
+                                        <th>Interés</th>
+                                        <th>Capital</th>
+                                        <th>Extra</th>
+                                        <th>Saldo Restante</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Suite de Calculadoras -->
+                <section class="mt-5 no-print">
+                    <h2 class="h4 fw-bold mb-3">Más Calculadoras Financieras Gratuitas</h2>
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-6">
+                            <a href="hipoteca.html" class="tool-card">
+                                <span class="tool-icon"><i class="fa-solid fa-house"></i></span>
+                                <h3 class="h6 fw-bold">Préstamo Hipotecario</h3>
+                                <p class="small text-muted mb-0">Calcula tu inicial, cuota mensual, seguro y gastos de cierre.</p>
+                            </a>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <a href="vehiculo.html" class="tool-card">
+                                <span class="tool-icon"><i class="fa-solid fa-car"></i></span>
+                                <h3 class="h6 fw-bold">Préstamo de Vehículo</h3>
+                                <p class="small text-muted mb-0">Simula tu financiamiento de carro y compara plazos de 3 a 6 años.</p>
+                            </a>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <a href="interes-compuesto.html" class="tool-card">
+                                <span class="tool-icon"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                                <h3 class="h6 fw-bold">Interés Compuesto</h3>
+                                <p class="small text-muted mb-0">Proyecta cómo crecen tus ahorros e inversiones año tras año.</p>
+                            </a>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <a href="tarjeta-credito.html" class="tool-card">
+                                <span class="tool-icon"><i class="fa-regular fa-credit-card"></i></span>
+                                <h3 class="h6 fw-bold">Tarjeta de Crédito</h3>
+                                <p class="small text-muted mb-0">Descubre cuántos meses tardarás en saldar tu tarjeta y cuánto ahorras.</p>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contenido Educativo Profundo -->
+                <article class="content-card article-body no-print">
+                    <h2>¿Cómo funciona la Calculadora de Préstamos CuotaClara?</h2>
+                    <p>Antes de firmar un contrato de crédito, conocer el costo real de tu financiamiento te puede ahorrar miles en intereses. <strong>CuotaClara</strong> calcula de forma transparente tanto el <strong>sistema de amortización francés</strong> (utilizado por la mayoría de los bancos comerciales en República Dominicana y Latinoamérica) como el <strong>interés plano o fijo</strong> que emplean diversas cooperativas y financieras.</p>
+
+                    <div class="callout-box">
+                        <strong>Regla de oro antes de endeudarte:</strong> Procura que la suma de todas tus cuotas mensuales (préstamos, hipoteca y tarjetas) no supere el <strong>30% de tu ingreso neto mensual</strong>.
+                    </div>
+
+                    <h2>Amortización Francesa vs. Interés Plano: ¿Por qué importa tanto?</h2>
+                    <p>En la <strong>amortización francesa (saldo insoluto)</strong>, pagas una cuota fija cada mes, pero los intereses se calculan únicamente sobre el capital que todavía debes. Al principio pagas más intereses y menos capital; con el tiempo, el capital amortizado crece y los intereses disminuyen.</p>
+                    <p>En cambio, en el <strong>interés plano</strong>, la entidad calcula los intereses sobre el 100% del monto original durante todo el plazo, aunque ya hayas pagado más de la mitad de la deuda. Por eso, una tasa aparente del 14% en interés plano equivale en realidad a una tasa bancaria cercana al 24%–26% anual. Puedes profundizar con ejemplos paso a paso en nuestra guía <a href="guias/amortizacion-francesa-vs-interes-plano.html">Amortización francesa vs. interés plano</a>.</p>
+
+                    <h2>El poder de los abonos extraordinarios a capital</h2>
+                    <p>Si tu préstamo es bancario (sobre saldo insoluto) y no tiene penalidad por pago anticipado, agregar incluso un pequeño monto extra directo al capital cada mes reduce de inmediato el saldo sobre el que el banco calcula los intereses del mes siguiente. Usa el campo <strong>Abono extra/período</strong> arriba para ver exactamente cuántos meses e intereses eliminas. Lee más en nuestra guía <a href="guias/como-ahorrar-intereses-abonos-a-capital.html">Cómo ahorrar miles con abonos a capital</a>.</p>
+
+                    <h2>Preguntas Frecuentes</h2>
+                    <h3>¿Esta calculadora incluye seguros o gastos de cierre?</h3>
+                    <p>La cuota calculada corresponde al capital e intereses puros del préstamo. Recuerda preguntar en tu banco o cooperativa por el seguro de vida/desgravamen, seguro de vehículo o vivienda, comisiones de desembolso y gastos legales.</p>
+
+                    <h3>¿Puedo descargar mi tabla de amortización?</h3>
+                    <p>Sí. Justo encima de la tabla puedes hacer clic en <strong>Descargar Excel/CSV</strong> para abrir el cronograma en Excel o Google Sheets, o en <strong>Guardar PDF</strong> para imprimirlo o enviarlo por correo.</p>
+
+                    <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="text-muted small">¿Quieres aprender más sobre finanzas personales?</span>
+                        <a href="guias/index.html" class="btn btn-outline-custom btn-sm">Ver todas las Guías Financieras <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                    </div>
+                </article>
             </div>
         </div>
-    </div>
+    </main>
 
+    <footer class="cc-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6>
+                    <p class="small mb-2">Herramientas y guías financieras gratuitas para tomar decisiones de crédito, ahorro e inversión con claridad.</p>
+                </div>
+                <div class="col-md-4">
+                    <h6>Calculadoras</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="index.html">Simulador de Préstamos</a></li>
+                        <li><a href="hipoteca.html">Calculadora Hipotecaria</a></li>
+                        <li><a href="vehiculo.html">Préstamo de Vehículo</a></li>
+                        <li><a href="interes-compuesto.html">Interés Compuesto</a></li>
+                        <li><a href="tarjeta-credito.html">Tarjeta de Crédito</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6>Recursos y Legal</h6>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="guias/index.html">Guías Financieras</a></li>
+                        <li><a href="sobre-nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                        <li><a href="privacidad.html">Política de Privacidad</a></li>
+                        <li><a href="terminos.html">Términos de Uso</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <p class="text-center small mb-0">&copy; 2026 CuotaClara. Todos los derechos reservados. Uso informativo y educativo.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/common.js"></script>
     <script>
-        let miGrafico = null; 
+        let miGrafico = null;
+        let ultimoResumen = '';
+
+        function simularBanco(V, i, totalPeriodos, extra) {
+            const C = (i === 0)
+                ? V / totalPeriodos
+                : V * (i * Math.pow(1 + i, totalPeriodos)) / (Math.pow(1 + i, totalPeriodos) - 1);
+
+            let saldo = V;
+            let totalIntereses = 0;
+            const filas = [];
+            let periodo = 0;
+
+            while (saldo > 0.005 && periodo < totalPeriodos * 2) {
+                periodo++;
+                const interesMes = saldo * i;
+                let capitalMes = C - interesMes;
+                let pagoExtra = extra;
+
+                if (capitalMes >= saldo) {
+                    capitalMes = saldo;
+                    pagoExtra = 0;
+                } else if (capitalMes + pagoExtra > saldo) {
+                    pagoExtra = saldo - capitalMes;
+                }
+
+                const cuotaReal = interesMes + capitalMes;
+                saldo = Math.max(0, saldo - capitalMes - pagoExtra);
+                totalIntereses += interesMes;
+
+                filas.push({ periodo, cuota: cuotaReal, interes: interesMes, capital: capitalMes, extra: pagoExtra, saldo });
+                if (extra === 0 && periodo >= totalPeriodos) break;
+            }
+
+            return { cuotaBase: C, totalIntereses, pagoTotal: V + totalIntereses, periodosReales: filas.length, filas };
+        }
+
+        function simularCooperativa(V, i, totalPeriodos) {
+            const interesPorPeriodo = V * i;
+            const capitalPorPeriodo = V / totalPeriodos;
+            const C = capitalPorPeriodo + interesPorPeriodo;
+            let saldo = V;
+            const filas = [];
+
+            for (let periodo = 1; periodo <= totalPeriodos; periodo++) {
+                saldo = Math.max(0, saldo - capitalPorPeriodo);
+                filas.push({ periodo, cuota: C, interes: interesPorPeriodo, capital: capitalPorPeriodo, extra: 0, saldo });
+            }
+
+            const totalIntereses = interesPorPeriodo * totalPeriodos;
+            return { cuotaBase: C, totalIntereses, pagoTotal: V + totalIntereses, periodosReales: totalPeriodos, filas };
+        }
 
         function calcularCuota() {
-            let V = parseFloat(document.getElementById('monto').value);
-            let interesAnual = parseFloat(document.getElementById('interes').value);
-            let plazoOriginalMeses = parseFloat(document.getElementById('meses').value);
-            
-            let tipo = document.querySelector('input[name="tipoInstitucion"]:checked').value; 
-            let frecuencia = document.querySelector('input[name="frecuencia"]:checked').value; 
+            const V = parseFloat(document.getElementById('monto').value);
+            const interesAnual = parseFloat(document.getElementById('interes').value);
+            const plazoMeses = parseInt(document.getElementById('meses').value, 10);
+            const abonoExtra = Math.max(0, parseFloat(document.getElementById('abonoExtra').value) || 0);
+            const tipo = document.querySelector('input[name="tipoInstitucion"]:checked').value;
+            const frecuencia = document.querySelector('input[name="frecuencia"]:checked').value;
 
-            if (isNaN(V) || isNaN(interesAnual) || isNaN(plazoOriginalMeses) || V <= 0 || plazoOriginalMeses <= 0) {
-                alert("Por favor, ingresa valores válidos.");
+            if (isNaN(V) || isNaN(interesAnual) || isNaN(plazoMeses) || V <= 0 || interesAnual < 0 || plazoMeses <= 0) {
+                alert('Por favor, ingresa valores válidos.');
                 return;
             }
 
-            // Ajustar matemáticas según la frecuencia (Mes vs Quincena)
-            let periodosPorAno = (frecuencia === 'quincenal') ? 24 : 12;
-            let totalPeriodos = (frecuencia === 'quincenal') ? plazoOriginalMeses * 2 : plazoOriginalMeses;
-            let i = (interesAnual / 100) / periodosPorAno;
-            
-            let C = 0;
-            let pagoTotal = 0;
-            let totalIntereses = 0;
+            const periodosPorAno = (frecuencia === 'quincenal') ? 24 : 12;
+            const totalPeriodos = (frecuencia === 'quincenal') ? plazoMeses * 2 : plazoMeses;
+            const i = (interesAnual / 100) / periodosPorAno;
 
-            if (tipo === 'banco') {
-                C = V * (i * Math.pow(1 + i, totalPeriodos)) / (Math.pow(1 + i, totalPeriodos) - 1);
-                pagoTotal = C * totalPeriodos;
-                totalIntereses = pagoTotal - V;
+            const simBancoBase = simularBanco(V, i, totalPeriodos, 0);
+            const simCoop = simularCooperativa(V, i, totalPeriodos);
+            const resultado = (tipo === 'banco') ? simularBanco(V, i, totalPeriodos, abonoExtra) : simCoop;
+
+            const fmt = (n) => CuotaClara.formatCurrency(n, 'es-DO', '$');
+            const unidad = (frecuencia === 'quincenal') ? 'quincenas' : 'meses';
+
+            document.getElementById('texto-pago').innerText = (frecuencia === 'quincenal')
+                ? 'Tu pago quincenal estimado'
+                : 'Tu pago mensual estimado';
+            document.getElementById('th-periodo').innerText = (frecuencia === 'quincenal') ? 'Quincena' : 'Mes';
+
+            document.getElementById('cuota-mensual').innerText = fmt(resultado.cuotaBase);
+            document.getElementById('total-intereses').innerText = fmt(resultado.totalIntereses);
+            document.getElementById('pago-total').innerText = fmt(resultado.pagoTotal);
+
+            // Alerta ahorro por abono extra
+            const alertaAhorro = document.getElementById('alerta-ahorro');
+            if (tipo === 'banco' && abonoExtra > 0) {
+                const ahorroInt = Math.max(0, simBancoBase.totalIntereses - resultado.totalIntereses);
+                const ahorrados = Math.max(0, totalPeriodos - resultado.periodosReales);
+                document.getElementById('texto-ahorro').innerText = `Ahorras ${fmt(ahorroInt)} en intereses y eliminas ${ahorrados} ${unidad} de deuda.`;
+                document.getElementById('nuevo-plazo').innerText = `${resultado.periodosReales} ${unidad}`;
+                alertaAhorro.style.display = 'block';
             } else {
-                let interesPorPeriodo = V * i;
-                let capitalPorPeriodo = V / totalPeriodos;
-                C = capitalPorPeriodo + interesPorPeriodo;
-                pagoTotal = C * totalPeriodos;
-                totalIntereses = pagoTotal - V;
+                alertaAhorro.style.display = 'none';
             }
 
-            // Actualizar Textos Dinámicos
-            document.getElementById('texto-pago').innerText = (frecuencia === 'quincenal') ? "Tu pago quincenal estimado" : "Tu pago mensual estimado";
-            document.getElementById('th-periodo').innerText = (frecuencia === 'quincenal') ? "Quincena" : "Mes";
+            // Comparativa Banco vs Cooperativa
+            document.getElementById('comp-banco').innerText = fmt(simBancoBase.pagoTotal);
+            document.getElementById('comp-coop').innerText = fmt(simCoop.pagoTotal);
+            const diff = simCoop.pagoTotal - simBancoBase.pagoTotal;
+            document.getElementById('comp-diff').innerText = (diff >= 0 ? '+' : '') + fmt(diff);
 
-            document.getElementById('cuota-mensual').innerText = "$" + C.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.getElementById('pago-total').innerText = "$" + pagoTotal.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            
             document.getElementById('zona-resultados').style.display = 'block';
 
             // Gráfico
-            if(miGrafico != null){
-                miGrafico.destroy();
-            }
-            let ctx = document.getElementById('graficoResultados').getContext('2d');
+            if (miGrafico) miGrafico.destroy();
+            const ctx = document.getElementById('graficoResultados').getContext('2d');
             miGrafico = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: ['Capital Principal', 'Total Intereses'],
                     datasets: [{
-                        data: [V, totalIntereses],
+                        data: [V, resultado.totalIntereses],
                         backgroundColor: ['#38b2ac', '#e53e3e'],
                         borderWidth: 0,
                         hoverOffset: 4
@@ -283,73 +486,27 @@
             });
 
             // Tabla
-            let tbody = document.getElementById('tabla-body');
-            tbody.innerHTML = ''; 
-            let saldo = V;
+            const tbody = document.getElementById('tabla-body');
+            tbody.innerHTML = resultado.filas.map(f => `
+                <tr>
+                    <td class="fw-bold text-muted">${f.periodo}</td>
+                    <td class="fw-bold">${fmt(f.cuota)}</td>
+                    <td class="text-danger">-${fmt(f.interes)}</td>
+                    <td class="text-success">+${fmt(f.capital)}</td>
+                    <td class="text-primary">${f.extra > 0 ? '+' + fmt(f.extra) : '—'}</td>
+                    <td class="fw-bold">${fmt(f.saldo)}</td>
+                </tr>
+            `).join('');
 
-            for (let periodo = 1; periodo <= totalPeriodos; periodo++) {
-                let interesMes = 0;
-                let capitalMes = 0;
-
-                if (tipo === 'banco') {
-                    interesMes = saldo * i;
-                    capitalMes = C - interesMes;
-                } else {
-                    interesMes = V * i;
-                    capitalMes = V / totalPeriodos;
-                }
-
-                saldo = saldo - capitalMes;
-                if (saldo < 0.01) saldo = 0;
-
-                let fila = `<tr>
-                    <td class="fw-bold text-muted">${periodo}</td>
-                    <td class="fw-bold">$${C.toLocaleString('es-DO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td style="color: #e53e3e;">-$${interesMes.toLocaleString('es-DO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td style="color: #38a169;">+$${capitalMes.toLocaleString('es-DO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                    <td class="fw-bold" style="color: #2d3748;">$${saldo.toLocaleString('es-DO', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
-                </tr>`;
-                
-                tbody.innerHTML += fila;
-            }
+            ultimoResumen = `Simulación en CuotaClara (https://cuotaclara.me): Préstamo de ${fmt(V)} al ${interesAnual}% anual a ${plazoMeses} meses (${tipo}, ${frecuencia}). Cuota estimada: ${fmt(resultado.cuotaBase)} | Total a pagar: ${fmt(resultado.pagoTotal)}.`;
         }
+
+        function compartirResultado() {
+            if (!ultimoResumen) calcularCuota();
+            CuotaClara.shareWhatsApp(ultimoResumen);
+        }
+
+        document.addEventListener('DOMContentLoaded', calcularCuota);
     </script>
-
-    <div class="container mb-5">
-        <div class="row justify-content-center">
-            <div class="col-lg-9">
-                <div class="seo-section">
-                    <h3 class="fw-bold mb-3" style="color: #2d3748;"><i class="fa-solid fa-circle-question me-2 text-primary" style="opacity: 0.8;"></i> ¿Cómo funciona nuestra Calculadora de Préstamos?</h3>
-                    <p class="text-muted" style="line-height: 1.8;">Nuestra herramienta utiliza el método de amortización francés (cuotas fijas), que es el estándar implementado por la mayoría de los bancos e instituciones financieras para créditos personales, hipotecarios y financiamiento de vehículos.</p>
-                    
-                    <hr class="my-4" style="opacity: 0.1;">
-                    <h4 class="fw-bold mb-3" style="color: #2d3748;"><i class="fa-solid fa-table-list me-2 text-primary" style="opacity: 0.8;"></i> ¿Qué es la tabla de amortización?</h4>
-                    <p class="text-muted" style="line-height: 1.8;">Es un desglose mensual que te muestra exactamente a dónde va tu dinero. En los primeros meses de un préstamo, la mayor parte de tu pago se destina a cubrir los intereses del banco. Con el paso del tiempo, esa proporción se invierte y comienzas a abonar mucho más al capital real que debes.</p>
-                    
-                    <hr class="my-4" style="opacity: 0.1;">
-                    <h4 class="fw-bold mb-3" style="color: #2d3748;"><i class="fa-solid fa-building-columns me-2 text-primary" style="opacity: 0.8;"></i> Diferencia entre Bancos y Cooperativas</h4>
-                    <p class="text-muted" style="line-height: 1.8;">Es fundamental saber qué método de cobro utiliza tu institución. Los <strong>bancos comerciales</strong> utilizan la Amortización Francesa (el cálculo que hace esta web), donde los intereses se descuentan del saldo restante. Sin embargo, muchas <strong>Cooperativas</strong> utilizan el modelo de <strong>Interés Plano o Fijo</strong>, donde te cobran la misma cantidad de interés basada en el monto original durante toda la vida del préstamo.</p>
-
-                    <hr class="my-4" style="opacity: 0.1;">
-                    <h4 class="fw-bold mb-4" style="color: #2d3748;"><i class="fa-solid fa-lightbulb me-2 text-warning"></i> 3 Consejos antes de solicitar un crédito:</h4>
-                    <ul class="text-muted" style="line-height: 1.8; list-style-type: none; padding-left: 0;">
-                        <li class="mb-3"><i class="fa-solid fa-check text-success me-2"></i><strong>Verifica el tipo de tasa:</strong> Confirma con tu banco si la tasa de interés anual es fija o si puede variar.</li>
-                        <li class="mb-3"><i class="fa-solid fa-check text-success me-2"></i><strong>Mide tu capacidad:</strong> Los expertos recomiendan que la cuota de tus deudas no supere el 30% de tus ingresos.</li>
-                        <li><i class="fa-solid fa-check text-success me-2"></i><strong>Ojo con los extras:</strong> Esta calculadora te da la cuota pura. Recuerda sumar gastos de cierre o seguros.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer class="text-center pb-5 pt-3">
-        <p class="text-muted small fw-bold">
-            &copy; 2026 CuotaClara. Todos los derechos reservados.<br><br>
-            <a href="privacidad.html" class="text-decoration-none text-muted mx-2 border-bottom border-secondary">Política de Privacidad</a> | 
-            <a href="terminos.html" class="text-decoration-none text-muted mx-2 border-bottom border-secondary">Términos de Uso</a> | 
-            <a href="mailto:misaelbaezulloa875@gmail.com" class="text-decoration-none text-muted mx-2 border-bottom border-secondary">Contacto</a>
-        </p>
-    </footer>
-
 </body>
 </html>

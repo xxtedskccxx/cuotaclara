@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Interés Compuesto e Inversiones - CuotaClara</title>
+    <meta name="description" content="Calcula gratis cómo crece tu dinero con interés compuesto. Simula tu capital inicial, aportes mensuales, rendimiento anual y descarga la proyección año por año.">
+    <link rel="canonical" href="https://cuotaclara.me/interes-compuesto.html">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/interes-compuesto.html">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/compound-interest.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Préstamos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hipoteca.html">Hipoteca</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vehiculo.html">Vehículo</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="interes-compuesto.html">Interés Compuesto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tarjeta-credito.html">Tarjetas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guias/index.html">Guías</a></li>
+                </ul>
+                <a href="en/compound-interest.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-arrow-trend-up me-1"></i> Ahorro e Inversión</span>
+            <h1 class="fw-bold display-6">Calculadora de Interés Compuesto</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">Visualiza cómo el tiempo y los aportes mensuales constantes multiplican tu patrimonio.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3 col-sm-6">
+                            <label for="capInicial" class="form-label">Capital inicial:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="capInicial" class="form-control" value="50000" min="0" step="1000">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="aporteMensual" class="form-label">Aporte mensual:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="aporteMensual" class="form-control" value="5000" min="0" step="500">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="tasaRend" class="form-label">Tasa anual (%):</label>
+                            <div class="input-group">
+                                <span class="input-group-text">%</span>
+                                <input type="number" id="tasaRend" class="form-control" value="9" min="0" step="0.5">
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <label for="aniosInv" class="form-label">Años:</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-regular fa-clock"></i></span>
+                                <input type="number" id="aniosInv" class="form-control" value="15" min="1" max="50">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcularCompuesto()" class="btn-calc w-100"><i class="fa-solid fa-chart-line me-2"></i>Proyectar Crecimiento</button>
+
+                    <div class="row mt-4">
+                        <div class="col-md-5 mb-4">
+                            <div class="result-box h-100 d-flex flex-column justify-content-center">
+                                <span class="text-muted small fw-bold text-uppercase">Saldo final estimado</span>
+                                <h2 id="saldoFinal" class="fw-bold text-gradient m-0">$0.00</h2>
+                                <hr class="my-3" style="border-color: #c6f6d5;">
+                                <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                    <span>Total aportado de tu bolsillo:</span><span id="totalAportado" class="text-dark">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between small fw-bold text-muted">
+                                    <span>Intereses ganados (efecto compuesto):</span><span id="interesesGanados" class="text-success">$0.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 mb-4">
+                            <div class="p-3" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 240px;">
+                                <canvas id="graficoCompuesto"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 no-print">
+                        <h4 class="m-0 fw-bold">Evolución Año por Año</h4>
+                        <button type="button" class="btn btn-action" onclick="CuotaClara.exportTableToCSV('tabla-compuesto', 'cuotaclara-interes-compuesto.csv')"><i class="fa-solid fa-file-csv me-1"></i>Descargar CSV</button>
+                    </div>
+                    <div class="table-responsive" style="max-height: 380px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
+                        <table id="tabla-compuesto" class="table table-hover text-center m-0">
+                            <thead style="position: sticky; top: 0; z-index: 1;">
+                                <tr><th>Año</th><th>Total Aportado</th><th>Intereses Acumulados</th><th>Saldo Total</th></tr>
+                            </thead>
+                            <tbody id="tbodyCompuesto"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <article class="content-card article-body no-print">
+                    <h2>¿Qué es el interés compuesto y por qué acelera tu ahorro?</h2>
+                    <p>El <strong>interés compuesto</strong> ocurre cuando los rendimientos que genera tu inversión se reinvierten para producir nuevos intereses en el período siguiente. A diferencia del interés simple (donde siempre ganas sobre el mismo capital inicial), en el interés compuesto tu curva de crecimiento se vuelve exponencial con el paso de los años.</p>
+                    <h3>Los 3 factores que multiplican tus resultados</h3>
+                    <ul>
+                        <li><strong>El tiempo:</strong> Empezar 5 años antes suele tener mucho más impacto que ahorrar el doble más tarde.</li>
+                        <li><strong>La constancia:</strong> Automatizar un aporte mensual —por pequeño que parezca— mantiene el crecimiento activo incluso en meses de mercado lento.</li>
+                        <li><strong>La reinversión:</strong> Evitar retirar los intereses ganados permite que la bola de nieve crezca sin interrupciones.</li>
+                    </ul>
+                    <p>Si aún estás organizando tus finanzas mensuales para poder ahorrar con constancia, consulta nuestra guía sobre la <a href="guias/regla-50-30-20-y-capacidad-endeudamiento.html">Regla 50/30/20 y capacidad de endeudamiento</a>.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4"><h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6><p class="small mb-0">Calculadoras y guías financieras gratuitas.</p></div>
+                <div class="col-md-4"><h6>Calculadoras</h6><ul class="list-unstyled mb-0"><li><a href="index.html">Préstamos</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="vehiculo.html">Vehículo</a></li><li><a href="interes-compuesto.html">Interés Compuesto</a></li><li><a href="tarjeta-credito.html">Tarjetas</a></li></ul></div>
+                <div class="col-md-4"><h6>Legal</h6><ul class="list-unstyled mb-0"><li><a href="guias/index.html">Guías</a></li><li><a href="sobre-nosotros.html">Sobre Nosotros</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="terminos.html">Términos</a></li></ul></div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <p class="text-center small mb-0">&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script>
+        let chartComp = null;
+        function calcularCompuesto() {
+            const inicial = parseFloat(document.getElementById('capInicial').value) || 0;
+            const aporte = parseFloat(document.getElementById('aporteMensual').value) || 0;
+            const tasa = parseFloat(document.getElementById('tasaRend').value) || 0;
+            const anios = parseInt(document.getElementById('aniosInv').value, 10) || 1;
+            const iMensual = (tasa / 100) / 12;
+
+            let saldo = inicial;
+            let aportado = inicial;
+            const labels = [];
+            const dataAportado = [];
+            const dataInteres = [];
+            let html = '';
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'es-DO', '$');
+
+            for (let y = 1; y <= anios; y++) {
+                for (let m = 1; m <= 12; m++) {
+                    saldo = (saldo + aporte) * (1 + iMensual);
+                    aportado += aporte;
+                }
+                const intAcum = Math.max(0, saldo - aportado);
+                labels.push(`Año ${y}`);
+                dataAportado.push(Math.round(aportado));
+                dataInteres.push(Math.round(intAcum));
+                html += `<tr><td class="fw-bold">${y}</td><td>${fmt(aportado)}</td><td class="text-success">+${fmt(intAcum)}</td><td class="fw-bold">${fmt(saldo)}</td></tr>`;
+            }
+
+            document.getElementById('saldoFinal').innerText = fmt(saldo);
+            document.getElementById('totalAportado').innerText = fmt(aportado);
+            document.getElementById('interesesGanados').innerText = fmt(Math.max(0, saldo - aportado));
+            document.getElementById('tbodyCompuesto').innerHTML = html;
+
+            if (chartComp) chartComp.destroy();
+            chartComp = new Chart(document.getElementById('graficoCompuesto').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Total Aportado', data: dataAportado, backgroundColor: '#4299e1' },
+                        { label: 'Intereses Ganados', data: dataInteres, backgroundColor: '#38b2ac' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { x: { stacked: true }, y: { stacked: true } },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', calcularCompuesto);
+    </script>
+</body>
+</html>

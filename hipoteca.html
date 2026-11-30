@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Préstamo Hipotecario - CuotaClara</title>
+    <meta name="description" content="Calcula la cuota mensual de tu préstamo hipotecario con inicial, tasa anual, plazo en años, seguro y tabla de amortización completa gratis.">
+    <link rel="canonical" href="https://cuotaclara.me/hipoteca.html">
+    <link rel="alternate" hreflang="es" href="https://cuotaclara.me/hipoteca.html">
+    <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/mortgage-calculator.html">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Préstamos</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="hipoteca.html">Hipoteca</a></li>
+                    <li class="nav-item"><a class="nav-link" href="vehiculo.html">Vehículo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="interes-compuesto.html">Interés Compuesto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tarjeta-credito.html">Tarjetas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guias/index.html">Guías</a></li>
+                </ul>
+                <a href="en/mortgage-calculator.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>EN</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-house me-1"></i> Simulador de Vivienda</span>
+            <h1 class="fw-bold display-6">Calculadora de Préstamo Hipotecario</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">Calcula tu pago mensual real incluyendo inicial, seguro y gastos mensuales estimados.</p>
+        </div>
+    </header>
+
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4 col-sm-6">
+                            <label for="precio" class="form-label">Precio de la propiedad:</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="precio" class="form-control" value="6500000" min="1000" step="50000">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <label for="inicialPct" class="form-label">Inicial / Enganche (%):</label>
+                            <div class="input-group">
+                                <span class="input-group-text">%</span>
+                                <input type="number" id="inicialPct" class="form-control" value="20" min="0" max="95" step="1">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <label for="tasa" class="form-label">Tasa de Interés Anual (%):</label>
+                            <div class="input-group">
+                                <span class="input-group-text">%</span>
+                                <input type="number" id="tasa" class="form-control" value="11.5" min="0" step="0.1">
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6">
+                            <label for="anios" class="form-label">Plazo en años:</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fa-regular fa-calendar"></i></span>
+                                <input type="number" id="anios" class="form-control" value="20" min="1" max="40">
+                                <span class="input-group-text suffix">años</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="seguroMensual" class="form-label">Seguros / Impuestos mensuales (opcional):</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" id="seguroMensual" class="form-control" value="3500" min="0" step="500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="calcularHipoteca()" class="btn-calc w-100"><i class="fa-solid fa-calculator me-2"></i>Calcular Hipoteca</button>
+
+                    <div id="resultados" class="fade-in-section mt-4">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <div class="result-box h-100 d-flex flex-column justify-content-center">
+                                    <span class="text-muted small fw-bold text-uppercase">Cuota mensual total estimada</span>
+                                    <h2 id="cuotaTotal" class="fw-bold text-gradient m-0">$0.00</h2>
+                                    <hr class="my-3" style="border-color: #c6f6d5;">
+                                    <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                        <span>Inicial a aportar:</span><span id="montoInicial" class="text-dark">$0.00</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                        <span>Monto a financiar:</span><span id="montoFinanciar" class="text-dark">$0.00</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
+                                        <span>Cuota pura (capital + interés):</span><span id="cuotaPura" class="text-dark">$0.00</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between small fw-bold text-muted">
+                                        <span>Total intereses en el plazo:</span><span id="totalIntereses" class="text-danger">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <div class="p-3 d-flex align-items-center justify-content-center" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 220px;">
+                                    <canvas id="graficoHipoteca" style="max-height: 205px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3 no-print">
+                            <h4 class="m-0 fw-bold">Resumen Anual de Amortización</h4>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-action" onclick="CuotaClara.exportTableToCSV('tabla-hipoteca', 'cuotaclara-hipoteca.csv')"><i class="fa-solid fa-file-csv me-1"></i>CSV</button>
+                                <button type="button" class="btn btn-action" onclick="CuotaClara.printPDF()"><i class="fa-solid fa-file-pdf me-1"></i>PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
+                            <table id="tabla-hipoteca" class="table table-hover text-center m-0">
+                                <thead style="position: sticky; top: 0; z-index: 1;">
+                                    <tr><th>Año</th><th>Interés Anual</th><th>Capital Anual</th><th>Saldo Restante</th></tr>
+                                </thead>
+                                <tbody id="tbodyHipoteca"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="content-card article-body no-print">
+                    <h2>Claves antes de solicitar un préstamo hipotecario</h2>
+                    <p>Comprar una vivienda es probablemente la decisión financiera más grande que tomarás. Aunque muchos compradores se enfocan únicamente en la tasa promocional del primer año, el verdadero costo de una hipoteca depende de cuatro factores: el <strong>porcentaje de inicial</strong>, la <strong>tasa a largo plazo</strong>, el <strong>plazo total</strong> y los <strong>gastos de cierre</strong>.</p>
+                    <h3>1. ¿Por qué conviene aportar al menos un 20% de inicial?</h3>
+                    <p>A mayor inicial, menor es el capital financiado y menor el riesgo para el banco. Además de reducir drásticamente los intereses acumulados durante 15 o 20 años, suele facilitar la aprobación y evitar seguros adicionales.</p>
+                    <h3>2. Gastos adicionales que debes presupuestar</h3>
+                    <p>Aparte del inicial, reserva entre un <strong>3% y un 5% del valor del inmueble</strong> para cubrir tasación, impuestos de transferencia inmobiliaria, gastos legales, seguro de incendio/terremoto y seguro de vida del deudor. Revisa nuestra guía completa sobre <a href="guias/errores-al-sacar-prestamo-hipotecario-o-vehiculo.html">errores comunes al sacar una hipoteca o préstamo de vehículo</a>.</p>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cc-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4"><h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6><p class="small mb-0">Calculadoras y guías financieras gratuitas.</p></div>
+                <div class="col-md-4"><h6>Calculadoras</h6><ul class="list-unstyled mb-0"><li><a href="index.html">Préstamos</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="vehiculo.html">Vehículo</a></li><li><a href="interes-compuesto.html">Interés Compuesto</a></li><li><a href="tarjeta-credito.html">Tarjetas</a></li></ul></div>
+                <div class="col-md-4"><h6>Legal</h6><ul class="list-unstyled mb-0"><li><a href="guias/index.html">Guías</a></li><li><a href="sobre-nosotros.html">Sobre Nosotros</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="terminos.html">Términos</a></li></ul></div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <p class="text-center small mb-0">&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/common.js"></script>
+    <script>
+        let chartHip = null;
+        function calcularHipoteca() {
+            const precio = parseFloat(document.getElementById('precio').value) || 0;
+            const inicialPct = parseFloat(document.getElementById('inicialPct').value) || 0;
+            const tasa = parseFloat(document.getElementById('tasa').value) || 0;
+            const anios = parseInt(document.getElementById('anios').value, 10) || 1;
+            const seguro = parseFloat(document.getElementById('seguroMensual').value) || 0;
+            if (precio <= 0 || anios <= 0) return;
+
+            const inicial = precio * (inicialPct / 100);
+            const principal = Math.max(0, precio - inicial);
+            const n = anios * 12;
+            const i = (tasa / 100) / 12;
+            const cuotaPura = (i === 0) ? principal / n : principal * (i * Math.pow(1 + i, n)) / (Math.pow(1 + i, n) - 1);
+            const cuotaTotal = cuotaPura + seguro;
+            const totalIntereses = Math.max(0, (cuotaPura * n) - principal);
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'es-DO', '$');
+
+            document.getElementById('cuotaTotal').innerText = fmt(cuotaTotal);
+            document.getElementById('montoInicial').innerText = fmt(inicial);
+            document.getElementById('montoFinanciar').innerText = fmt(principal);
+            document.getElementById('cuotaPura').innerText = fmt(cuotaPura);
+            document.getElementById('totalIntereses').innerText = fmt(totalIntereses);
+
+            if (chartHip) chartHip.destroy();
+            chartHip = new Chart(document.getElementById('graficoHipoteca').getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Capital Financiado', 'Intereses Totales', 'Seguros/Imp. Totales'],
+                    datasets: [{ data: [principal, totalIntereses, seguro * n], backgroundColor: ['#38b2ac', '#e53e3e', '#4299e1'], borderWidth: 0 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            let saldo = principal;
+            let html = '';
+            for (let y = 1; y <= anios; y++) {
+                let intAnual = 0, capAnual = 0;
+                for (let m = 1; m <= 12; m++) {
+                    const intMes = saldo * i;
+                    const capMes = Math.min(saldo, cuotaPura - intMes);
+                    saldo = Math.max(0, saldo - capMes);
+                    intAnual += intMes;
+                    capAnual += capMes;
+                }
+                html += `<tr><td class="fw-bold">${y}</td><td class="text-danger">${fmt(intAnual)}</td><td class="text-success">${fmt(capAnual)}</td><td class="fw-bold">${fmt(saldo)}</td></tr>`;
+            }
+            document.getElementById('tbodyHipoteca').innerHTML = html;
+        }
+        document.addEventListener('DOMContentLoaded', calcularHipoteca);
+    </script>
+</body>
+</html>

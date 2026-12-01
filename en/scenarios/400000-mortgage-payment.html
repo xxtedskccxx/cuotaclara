@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Payment on a $400,000 Mortgage (15 vs. 30 Years) - CuotaClara</title>
+    <meta name="description" content="Exact monthly principal and interest payment on a $400,000 mortgage across 15-year and 30-year fixed terms from 5% to 8% interest.">
+    <link rel="canonical" href="https://cuotaclara.me/en/scenarios/400000-mortgage-payment.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Loan Calculator</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../mortgage-calculator.html">Mortgage</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../compound-interest.html">Compound Interest</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../credit-card-payoff.html">Credit Card</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../guides/index.html">Guides</a></li>
+                </ul>
+                <a href="../../escenarios/index.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>ES</a>
+            </div>
+        </div>
+    </nav>
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-house me-1"></i> Mortgage Cost Breakdown</span>
+            <h1 class="fw-bold display-6">Monthly Payment on a $400,000 Mortgage</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">Compare 15-year vs. 30-year fixed mortgage payments and lifetime interest on a $400,000 loan.</p>
+        </div>
+    </header>
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card">
+                    <h2 class="h5 fw-bold mb-3">Quick $400,000 Mortgage Simulator (Principal &amp; Interest)</h2>
+                    <div class="row g-3 align-items-end mb-4">
+                        <div class="col-md-4">
+                            <label for="sRate" class="form-label">Mortgage Rate (%):</label>
+                            <div class="input-group"><span class="input-group-text">%</span><input type="number" id="sRate" class="form-control" value="6.5" min="0" step="0.25" oninput="updateSim()"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="sMonths" class="form-label">Loan Term:</label>
+                            <select id="sMonths" class="form-select" onchange="updateSim()">
+                                <option value="180">15-Year Fixed</option>
+                                <option value="240">20-Year Fixed</option>
+                                <option value="360" selected>30-Year Fixed</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="result-box py-2 px-3 text-center">
+                                <span class="small text-muted d-block fw-bold">Monthly P&amp;I Payment</span>
+                                <strong id="sOut" class="fs-4 text-success">$2,528.27</strong>
+                                <div class="small text-muted">Total Interest: <span id="sInt" class="text-danger fw-bold">$510,177.95</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h5 fw-bold mb-3">$400,000 Mortgage Matrix: 15-Year vs. 30-Year</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered text-center">
+                            <thead><tr><th>Rate</th><th>15-Yr Monthly</th><th>15-Yr Total Interest</th><th>30-Yr Monthly</th><th>30-Yr Total Interest</th></tr></thead>
+                            <tbody><tr><td class="fw-bold">5.0%</td><td class="fw-bold">$3,163.17</td><td class="text-success">$169,371.41</td><td class="fw-bold">$2,147.29</td><td class="text-danger">$373,023.14</td></tr>
+<tr><td class="fw-bold">5.5%</td><td class="fw-bold">$3,268.33</td><td class="text-success">$188,300.09</td><td class="fw-bold">$2,271.16</td><td class="text-danger">$417,616.16</td></tr>
+<tr><td class="fw-bold">6.0%</td><td class="fw-bold">$3,375.43</td><td class="text-success">$207,576.92</td><td class="fw-bold">$2,398.20</td><td class="text-danger">$463,352.76</td></tr>
+<tr><td class="fw-bold">6.5%</td><td class="fw-bold">$3,484.43</td><td class="text-success">$227,197.30</td><td class="fw-bold">$2,528.27</td><td class="text-danger">$510,177.95</td></tr>
+<tr><td class="fw-bold">7.0%</td><td class="fw-bold">$3,595.31</td><td class="text-success">$247,156.36</td><td class="fw-bold">$2,661.21</td><td class="text-danger">$558,035.59</td></tr>
+<tr><td class="fw-bold">7.5%</td><td class="fw-bold">$3,708.05</td><td class="text-success">$267,448.90</td><td class="fw-bold">$2,796.86</td><td class="text-danger">$606,868.89</td></tr>
+<tr><td class="fw-bold">8.0%</td><td class="fw-bold">$3,822.61</td><td class="text-success">$288,069.50</td><td class="fw-bold">$2,935.06</td><td class="text-danger">$656,620.99</td></tr>
+</tbody>
+                        </table>
+                    </div>
+                    <div class="savings-banner mt-4 no-print">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <span class="badge bg-success mb-1">Excel &amp; Google Sheets Template</span>
+                                <div class="fw-bold text-dark">Compare All Your Loans &amp; Pay Debt Faster</div>
+                                <div class="small text-muted">Download our automated <strong>Debt Payoff &amp; 50/30/20 Budget Planner</strong> (Snowball + Avalanche + Extra Payment Simulator).</div>
+                            </div>
+                            <a href="https://payhip.com/b/X6Oty" target="_blank" rel="noopener noreferrer" class="btn btn-calc btn-sm px-3 py-2">
+                                <i class="fa-solid fa-file-excel me-1"></i>Get Planner ($7)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="content-card article-body">
+                    <h2>15-Year vs. 30-Year on a $400,000 Mortgage</h2>
+                    <p>At a <strong>6.5% fixed rate</strong>, a 30-year $400,000 mortgage requires <strong>$2,528.27/month</strong> in principal and interest, totaling <strong>$510,177.95</strong> in interest. Choosing a 15-year term raises the monthly payment to <strong>$3,484.43</strong>, but saves you an incredible <strong>$282,980.65</strong> in interest.</p>
+                    <p>To include down payment, property taxes, and homeowners insurance (PITI), open our <a href="../mortgage-calculator.html">Full Mortgage Calculator</a> or read our <a href="../guides/how-much-house-can-i-afford.html">28/36 Home Affordability Guide</a>.</p>
+                    <h3>Other Mortgage Sizes</h3>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <a href="200000-mortgage-payment.html" class="btn btn-action btn-sm">$200,000</a>
+                        <a href="250000-mortgage-payment.html" class="btn btn-action btn-sm">$250,000</a>
+                        <a href="300000-mortgage-payment.html" class="btn btn-action btn-sm">$300,000</a>
+                        <a href="400000-mortgage-payment.html" class="btn btn-action btn-sm">$400,000</a>
+                        <a href="500000-mortgage-payment.html" class="btn btn-action btn-sm">$500,000</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+    <footer class="cc-footer">
+        <div class="container text-center small">
+            <p class="mb-2">&copy; 2026 CuotaClara. All rights reserved.</p>
+            <a href="../index.html" class="mx-2">Loan</a> · <a href="../mortgage-calculator.html" class="mx-2">Mortgage</a> · <a href="../guides/index.html" class="mx-2">Guides</a> · <a href="../../privacidad.html" class="mx-2">Privacy</a>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/common.js"></script>
+    <script>
+        const AMOUNT = 400000;
+        function calcPmt(P, apr, m) {
+            const i = (apr / 100) / 12;
+            return i === 0 ? P / m : P * (i * Math.pow(1 + i, m)) / (Math.pow(1 + i, m) - 1);
+        }
+        function updateSim() {
+            const r = parseFloat(document.getElementById('sRate').value) || 0;
+            const m = parseInt(document.getElementById('sMonths').value, 10) || 360;
+            const c = calcPmt(AMOUNT, r, m);
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'en-US', '$');
+            document.getElementById('sOut').innerText = fmt(c);
+            document.getElementById('sInt').innerText = fmt(Math.max(0, c * m - AMOUNT));
+        }
+    </script>
+</body>
+</html>

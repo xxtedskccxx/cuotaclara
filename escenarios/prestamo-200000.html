@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuota de Préstamo de $200,000 (Banco vs. Cooperativa) - CuotaClara</title>
+    <meta name="description" content="Calcula cuánto se paga mensual por un préstamo de $200,000 a 12, 24, 36, 48 y 60 meses. Compara amortización bancaria vs. interés plano de cooperativa.">
+    <link rel="canonical" href="https://cuotaclara.me/escenarios/prestamo-200000.html">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/styles.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="ccNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Préstamos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../hipoteca.html">Hipoteca</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../vehiculo.html">Vehículo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../interes-compuesto.html">Interés Compuesto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../tarjeta-credito.html">Tarjetas</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="../guias/index.html">Guías</a></li>
+                </ul>
+                <a href="../en/guides/index.html" class="lang-pill"><i class="fa-solid fa-globe me-1"></i>EN</a>
+            </div>
+        </div>
+    </nav>
+    <header class="hero-bg">
+        <div class="container">
+            <span class="hero-badge"><i class="fa-solid fa-scale-balanced me-1"></i> Comparativa Banco vs. Cooperativa</span>
+            <h1 class="fw-bold display-6">¿Cuánto se paga por un préstamo de $200,000?</h1>
+            <p class="lead mb-0" style="opacity: 0.9;">Tabla comparativa a 12, 24, 36, 48 y 60 meses + simulador interactivo en vivo.</p>
+        </div>
+    </header>
+    <main class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card">
+                    <h2 class="h5 fw-bold mb-3">Simulador Rápido para $200,000</h2>
+                    <div class="row g-3 align-items-end mb-4">
+                        <div class="col-md-4">
+                            <label for="eRate" class="form-label">Tasa Anual (%):</label>
+                            <div class="input-group"><span class="input-group-text">%</span><input type="number" id="eRate" class="form-control" value="14" min="0" step="0.5" oninput="updEs()"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="ePlazo" class="form-label">Plazo:</label>
+                            <select id="ePlazo" class="form-select" onchange="updEs()">
+                                <option value="12">12 meses (1 año)</option>
+                                <option value="24">24 meses (2 años)</option>
+                                <option value="36">36 meses (3 años)</option>
+                                <option value="48">48 meses (4 años)</option>
+                                <option value="60" selected>60 meses (5 años)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="result-box py-2 px-3 text-center">
+                                <span class="small text-muted d-block fw-bold">Cuota Banco (Saldo Insoluto)</span>
+                                <strong id="eOut" class="fs-4 text-success">$4,653.65</strong>
+                                <div class="small text-muted">Intereses: <span id="eInt" class="text-danger fw-bold">$79,219.01</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h5 fw-bold mb-3">Préstamo de $200,000 al 14% anual: Banco vs. Cooperativa (Interés Plano)</h2>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered text-center">
+                            <thead><tr><th>Plazo</th><th>Banco (Saldo Insoluto)</th><th>Cooperativa (Interés Plano)</th><th>Diferencia</th></tr></thead>
+                            <tbody><tr><td class="fw-bold">12 meses</td><td><strong>$17,957.42</strong><br><small class="text-success">Int: $15,489.08</small></td><td><strong>$19,000.00</strong><br><small class="text-danger">Int: $28,000.00</small></td><td class="text-danger fw-bold">+$12,510.92</td></tr>
+<tr><td class="fw-bold">24 meses</td><td><strong>$9,602.58</strong><br><small class="text-success">Int: $30,461.84</small></td><td><strong>$10,666.67</strong><br><small class="text-danger">Int: $56,000.00</small></td><td class="text-danger fw-bold">+$25,538.16</td></tr>
+<tr><td class="fw-bold">36 meses</td><td><strong>$6,835.53</strong><br><small class="text-success">Int: $46,078.93</small></td><td><strong>$7,888.89</strong><br><small class="text-danger">Int: $84,000.00</small></td><td class="text-danger fw-bold">+$37,921.07</td></tr>
+<tr><td class="fw-bold">48 meses</td><td><strong>$5,465.30</strong><br><small class="text-success">Int: $62,334.17</small></td><td><strong>$6,500.00</strong><br><small class="text-danger">Int: $112,000.00</small></td><td class="text-danger fw-bold">+$49,665.83</td></tr>
+<tr><td class="fw-bold">60 meses</td><td><strong>$4,653.65</strong><br><small class="text-success">Int: $79,219.01</small></td><td><strong>$5,666.67</strong><br><small class="text-danger">Int: $140,000.00</small></td><td class="text-danger fw-bold">+$60,780.99</td></tr>
+</tbody>
+                        </table>
+                    </div>
+                    <div class="savings-banner mt-4 no-print">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <div>
+                                <span class="badge bg-success mb-1">Plantilla Excel &amp; Google Sheets</span>
+                                <div class="fw-bold text-dark">Organiza tus préstamos y ahorra en intereses</div>
+                                <div class="small text-muted">Descarga el <strong>Planificador CuotaClara (Bola de Nieve + Avalancha + Presupuesto 50/30/20)</strong> en Español e Inglés.</div>
+                            </div>
+                            <a href="https://payhip.com/b/X6Oty" target="_blank" rel="noopener noreferrer" class="btn btn-calc btn-sm px-3 py-2">
+                                <i class="fa-solid fa-file-excel me-1"></i>Obtener Plantilla ($7 USD)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <article class="content-card article-body">
+                    <h2>Análisis real de un préstamo de $200,000</h2>
+                    <p>En un préstamo de <strong>$200,000 al 14% anual a 60 meses</strong>, un banco comercial bajo amortización francesa te cobra aproximadamente <strong>$4,653.65 mensuales</strong> ($79,219.01 en intereses totales). Si la entidad aplica interés plano sobre el monto original, los intereses suben a <strong>$140,000.00</strong> — una diferencia de <strong>$60,780.99</strong>.</p>
+                    <p>Para ver la tabla mes a mes, simular pagos quincenales o calcular cuánto ahorras con abonos extra a capital, entra al <a href="../index.html">Simulador Completo de CuotaClara</a>.</p>
+                    <h3>Otros montos populares</h3>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <a href="prestamo-100000.html" class="btn btn-action btn-sm">$100,000</a>
+                        <a href="prestamo-200000.html" class="btn btn-action btn-sm">$200,000</a>
+                        <a href="prestamo-300000.html" class="btn btn-action btn-sm">$300,000</a>
+                        <a href="prestamo-500000.html" class="btn btn-action btn-sm">$500,000</a>
+                        <a href="prestamo-1000000.html" class="btn btn-action btn-sm">$1,000,000</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+    <footer class="cc-footer">
+        <div class="container text-center small">
+            <p class="mb-2">&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
+            <a href="../index.html" class="mx-2">Inicio</a> · <a href="../guias/index.html" class="mx-2">Guías</a> · <a href="../sobre-nosotros.html" class="mx-2">Sobre Nosotros</a> · <a href="../privacidad.html" class="mx-2">Privacidad</a>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/common.js"></script>
+    <script>
+        const AMT = 200000;
+        function calcEs(P, apr, m) {
+            const i = (apr / 100) / 12;
+            return i === 0 ? P / m : P * (i * Math.pow(1 + i, m)) / (Math.pow(1 + i, m) - 1);
+        }
+        function updEs() {
+            const r = parseFloat(document.getElementById('eRate').value) || 0;
+            const m = parseInt(document.getElementById('ePlazo').value, 10) || 60;
+            const c = calcEs(AMT, r, m);
+            const fmt = (v) => CuotaClara.formatCurrency(v, 'es-DO', '$');
+            document.getElementById('eOut').innerText = fmt(c);
+            document.getElementById('eInt').innerText = fmt(Math.max(0, c * m - AMT));
+        }
+    </script>
+</body>
+</html>

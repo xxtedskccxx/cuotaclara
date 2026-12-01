@@ -1,35 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cuotaclara.me/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
-  <url><loc>https://cuotaclara.me/hipoteca.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://cuotaclara.me/vehiculo.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://cuotaclara.me/interes-compuesto.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://cuotaclara.me/tarjeta-credito.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-
-  <url><loc>https://cuotaclara.me/guias/</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/en/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cuotaclara.me/en/guides/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cuotaclara.me/escenarios/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cuotaclara.me/guias/</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
+  <url><loc>https://cuotaclara.me/contacto.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/en/compound-interest.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/en/credit-card-payoff.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/en/mortgage-calculator.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/hipoteca.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/interes-compuesto.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/privacidad.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/sobre-nosotros.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/tarjeta-credito.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/terminos.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/vehiculo.html</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
+  <url><loc>https://cuotaclara.me/en/guides/debt-snowball-vs-avalanche.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/guides/how-extra-payments-save-interest.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/guides/how-much-house-can-i-afford.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/10000-credit-card-payoff.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/10000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/100000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/15000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/20000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/200000-mortgage-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/25000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/250000-mortgage-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/3000-credit-card-payoff.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/30000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/300000-mortgage-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/40000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/400000-mortgage-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/5000-credit-card-payoff.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/5000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/50000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/500000-mortgage-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/en/scenarios/75000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/escenarios/prestamo-100000.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/escenarios/prestamo-1000000.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/escenarios/prestamo-200000.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/escenarios/prestamo-300000.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://cuotaclara.me/escenarios/prestamo-500000.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://cuotaclara.me/guias/amortizacion-francesa-vs-interes-plano.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://cuotaclara.me/guias/como-ahorrar-intereses-abonos-a-capital.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cuotaclara.me/guias/regla-50-30-20-y-capacidad-endeudamiento.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://cuotaclara.me/guias/como-salir-de-deudas-bola-de-nieve-vs-avalancha.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://cuotaclara.me/guias/errores-al-sacar-prestamo-hipotecario-o-vehiculo.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-
-  <url><loc>https://cuotaclara.me/en/</loc><lastmod>2026-11-30</lastmod><priority>0.95</priority></url>
-  <url><loc>https://cuotaclara.me/en/mortgage-calculator.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://cuotaclara.me/en/compound-interest.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-  <url><loc>https://cuotaclara.me/en/credit-card-payoff.html</loc><lastmod>2026-11-30</lastmod><priority>0.9</priority></url>
-
-  <url><loc>https://cuotaclara.me/en/guides/</loc><lastmod>2026-11-30</lastmod><priority>0.85</priority></url>
-  <url><loc>https://cuotaclara.me/en/guides/how-extra-payments-save-interest.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cuotaclara.me/en/guides/debt-snowball-vs-avalanche.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cuotaclara.me/en/guides/how-much-house-can-i-afford.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-
-  <url><loc>https://cuotaclara.me/en/scenarios/10000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cuotaclara.me/en/scenarios/25000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cuotaclara.me/en/scenarios/50000-loan-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://cuotaclara.me/en/scenarios/300000-mortgage-payment.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-
-  <url><loc>https://cuotaclara.me/sobre-nosotros.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://cuotaclara.me/contacto.html</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
-  <url><loc>https://cuotaclara.me/privacidad.html</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://cuotaclara.me/terminos.html</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://cuotaclara.me/guias/regla-50-30-20-y-capacidad-endeudamiento.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
 </urlset>

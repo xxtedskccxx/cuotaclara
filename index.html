@@ -16,7 +16,9 @@
     <meta property="og:type" content="website">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -62,9 +64,9 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light cc-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <a class="navbar-brand" href="index.html"><span class="cc-brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 13.5L9 9.5L11.5 11.5L14.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cc-brand-word">Cuota<strong>Clara</strong></span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav" aria-controls="ccNav" aria-expanded="false" aria-label="Menú">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -86,9 +88,8 @@
 
     <header class="hero-bg">
         <div class="container">
-            <span class="hero-badge"><i class="fa-solid fa-shield-halved me-1"></i> 100% Gratis · Cálculo Local y Privado</span>
             <h1 class="fw-bold display-6">Calculadora de Préstamos y Amortización</h1>
-            <p class="lead mb-0" style="opacity: 0.9; max-width: 680px; margin: 0 auto;">Compara bancos vs. cooperativas, simula abonos extra a capital y descarga tu tabla de pagos al instante.</p>
+            <p class="lead mb-0 hero-lead" >Compara bancos vs. cooperativas, simula abonos extra a capital y descarga tu tabla de pagos al instante.</p>
         </div>
     </header>
 
@@ -174,20 +175,20 @@
                                 <div class="result-box h-100 d-flex flex-column justify-content-center">
                                     <span id="texto-pago" class="text-muted d-block mb-1 fw-bold text-uppercase small" style="letter-spacing: 0.8px;">Tu pago mensual estimado</span>
                                     <h2 id="cuota-mensual" class="fw-bold m-0 text-gradient">$0.00</h2>
-                                    <hr class="my-3" style="border-color: #c6f6d5;">
+                                    <hr class="my-3">
                                     <div class="d-flex justify-content-between text-muted small fw-bold mb-1">
                                         <span>Total de intereses:</span>
                                         <span id="total-intereses" class="text-danger">$0.00</span>
                                     </div>
                                     <div class="d-flex justify-content-between text-muted small fw-bold">
                                         <span>Total a pagar al final:</span>
-                                        <span id="pago-total" style="color: #2d3748;">$0.00</span>
+                                        <span id="pago-total">$0.00</span>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="col-md-6 mb-4">
-                                <div class="p-3 d-flex align-items-center justify-content-center" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 220px;">
+                                <div class="chart-panel">
                                     <canvas id="graficoResultados" style="max-height: 205px;"></canvas>
                                 </div>
                             </div>
@@ -223,7 +224,7 @@
 
                         <!-- Acciones -->
                         <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3 no-print">
-                            <h4 class="m-0 fw-bold" style="color: #2d3748;"><i class="fa-solid fa-table-list me-2 text-success"></i>Tabla de Amortización</h4>
+                            <h4 class="m-0 fw-bold"><i class="fa-solid fa-table-list me-2 text-success"></i>Tabla de Amortización</h4>
                             <div class="d-flex flex-wrap gap-2">
                                 <button type="button" class="btn btn-action" onclick="CuotaClara.exportTableToCSV('tabla-amortizacion', 'cuotaclara-prestamo.csv')">
                                     <i class="fa-solid fa-file-csv me-1"></i> Descargar Excel/CSV
@@ -237,7 +238,7 @@
                             </div>
                         </div>
 
-                        <div class="table-responsive" style="max-height: 440px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
+                        <div class="table-responsive cc-table-wrap" style="max-height: 440px;">
                             <table id="tabla-amortizacion" class="table table-hover text-center m-0">
                                 <thead style="position: sticky; top: 0; z-index: 1;">
                                     <tr>
@@ -339,7 +340,7 @@
         <div class="container">
             <div class="row g-4">
                 <div class="col-md-4">
-                    <h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6>
+                    <h6><span class="cc-brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 13.5L9 9.5L11.5 11.5L14.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cc-brand-word">Cuota<strong>Clara</strong></span></h6>
                     <p class="small mb-2">Herramientas y guías financieras gratuitas para tomar decisiones de crédito, ahorro e inversión con claridad.</p>
                 </div>
                 <div class="col-md-4">
@@ -363,7 +364,7 @@
                     </ul>
                 </div>
             </div>
-            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <hr class="my-4">
             <p class="text-center small mb-0">&copy; 2026 CuotaClara. Todos los derechos reservados. Uso informativo y educativo.</p>
         </div>
     </footer>
@@ -486,12 +487,12 @@
                     labels: ['Capital Principal', 'Total Intereses'],
                     datasets: [{
                         data: [V, resultado.totalIntereses],
-                        backgroundColor: ['#38b2ac', '#e53e3e'],
+                        backgroundColor: ['#12784D', '#E05243'],
                         borderWidth: 0,
                         hoverOffset: 4
                     }]
                 },
-                options: {
+                options: { cutout: '66%',
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: { legend: { position: 'bottom' } }

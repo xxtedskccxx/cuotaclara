@@ -10,16 +10,18 @@
     <link rel="alternate" hreflang="en" href="https://cuotaclara.me/en/compound-interest.html">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4795984440043236" crossorigin="anonymous"></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark cc-navbar sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light cc-navbar sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="index.html"><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</a>
+            <a class="navbar-brand" href="index.html"><span class="cc-brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 13.5L9 9.5L11.5 11.5L14.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cc-brand-word">Cuota<strong>Clara</strong></span></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#ccNav"><span class="navbar-toggler-icon"></span></button>
             <div class="collapse navbar-collapse" id="ccNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
@@ -37,9 +39,8 @@
 
     <header class="hero-bg">
         <div class="container">
-            <span class="hero-badge"><i class="fa-solid fa-arrow-trend-up me-1"></i> Ahorro e Inversión</span>
             <h1 class="fw-bold display-6">Calculadora de Interés Compuesto</h1>
-            <p class="lead mb-0" style="opacity: 0.9;">Visualiza cómo el tiempo y los aportes mensuales constantes multiplican tu patrimonio.</p>
+            <p class="lead mb-0 hero-lead" >Visualiza cómo el tiempo y los aportes mensuales constantes multiplican tu patrimonio.</p>
         </div>
     </header>
 
@@ -85,7 +86,7 @@
                             <div class="result-box h-100 d-flex flex-column justify-content-center">
                                 <span class="text-muted small fw-bold text-uppercase">Saldo final estimado</span>
                                 <h2 id="saldoFinal" class="fw-bold text-gradient m-0">$0.00</h2>
-                                <hr class="my-3" style="border-color: #c6f6d5;">
+                                <hr class="my-3">
                                 <div class="d-flex justify-content-between small fw-bold text-muted mb-1">
                                     <span>Total aportado de tu bolsillo:</span><span id="totalAportado" class="text-dark">$0.00</span>
                                 </div>
@@ -95,7 +96,7 @@
                             </div>
                         </div>
                         <div class="col-md-7 mb-4">
-                            <div class="p-3" style="border: 2px solid #edf2f7; border-radius: 16px; background: #f8fafc; height: 100%; min-height: 240px;">
+                            <div class="chart-panel" style="min-height: 240px;">
                                 <canvas id="graficoCompuesto"></canvas>
                             </div>
                         </div>
@@ -105,7 +106,7 @@
                         <h4 class="m-0 fw-bold">Evolución Año por Año</h4>
                         <button type="button" class="btn btn-action" onclick="CuotaClara.exportTableToCSV('tabla-compuesto', 'cuotaclara-interes-compuesto.csv')"><i class="fa-solid fa-file-csv me-1"></i>Descargar CSV</button>
                     </div>
-                    <div class="table-responsive" style="max-height: 380px; overflow-y: auto; border-radius: 12px; border: 1px solid #edf2f7;">
+                    <div class="table-responsive cc-table-wrap" style="max-height: 380px;">
                         <table id="tabla-compuesto" class="table table-hover text-center m-0">
                             <thead style="position: sticky; top: 0; z-index: 1;">
                                 <tr><th>Año</th><th>Total Aportado</th><th>Intereses Acumulados</th><th>Saldo Total</th></tr>
@@ -133,11 +134,11 @@
     <footer class="cc-footer">
         <div class="container">
             <div class="row g-4">
-                <div class="col-md-4"><h6><i class="fa-solid fa-wallet me-2 text-info"></i>CuotaClara</h6><p class="small mb-0">Calculadoras y guías financieras gratuitas.</p></div>
+                <div class="col-md-4"><h6><span class="cc-brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="1.5" width="17" height="17" rx="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 13.5L9 9.5L11.5 11.5L14.5 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cc-brand-word">Cuota<strong>Clara</strong></span></h6><p class="small mb-0">Calculadoras y guías financieras gratuitas.</p></div>
                 <div class="col-md-4"><h6>Calculadoras</h6><ul class="list-unstyled mb-0"><li><a href="index.html">Préstamos</a></li><li><a href="hipoteca.html">Hipoteca</a></li><li><a href="vehiculo.html">Vehículo</a></li><li><a href="interes-compuesto.html">Interés Compuesto</a></li><li><a href="tarjeta-credito.html">Tarjetas</a></li></ul></div>
                 <div class="col-md-4"><h6>Legal</h6><ul class="list-unstyled mb-0"><li><a href="guias/index.html">Guías</a></li><li><a href="sobre-nosotros.html">Sobre Nosotros</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="privacidad.html">Privacidad</a></li><li><a href="terminos.html">Términos</a></li></ul></div>
             </div>
-            <hr class="my-4" style="border-color: rgba(255,255,255,0.12);">
+            <hr class="my-4">
             <p class="text-center small mb-0">&copy; 2026 CuotaClara. Todos los derechos reservados.</p>
         </div>
     </footer>
@@ -184,8 +185,8 @@
                 data: {
                     labels,
                     datasets: [
-                        { label: 'Total Aportado', data: dataAportado, backgroundColor: '#4299e1' },
-                        { label: 'Intereses Ganados', data: dataInteres, backgroundColor: '#38b2ac' }
+                        { label: 'Total Aportado', data: dataAportado, backgroundColor: '#2B5B84' },
+                        { label: 'Intereses Ganados', data: dataInteres, backgroundColor: '#12784D' }
                     ]
                 },
                 options: {
